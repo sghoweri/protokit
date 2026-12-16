@@ -11,7 +11,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'Protokit',
-      description: 'Tokens and React components for Salem Cobalt’s side projects.',
+      description: 'Protokit. Production parts for side projects.',
       favicon: '/favicon.svg',
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/sghoweri/protokit' },
