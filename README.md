@@ -5,7 +5,7 @@ Production parts for side projects. Protokit is a design system by Salem Cobalt.
 - Docs: <https://protokit.design>
 - Workshop (Storybook): <https://protokit.design/workshop/>
 - npm: [`@protokit/ui`](https://www.npmjs.com/package/@protokit/ui), [`@protokit/tokens`](https://www.npmjs.com/package/@protokit/tokens)
-- Decisions: [`docs/adr/`](docs/adr/). Not built yet: [`docs/backlog.md`](docs/backlog.md). The original brief, kept as written in October 2026 under the old name: [`DESIGN_SYSTEM_BRIEF.md`](DESIGN_SYSTEM_BRIEF.md).
+- Decisions: [`docs/adr/`](docs/adr/). Not built yet: [`docs/backlog.md`](docs/backlog.md).
 
 ```
 packages/tokens   @protokit/tokens   Style Dictionary source → CSS custom properties, Sass, TypeScript, JSON
@@ -62,6 +62,6 @@ the npm dependencies current.
 
 ## Release
 
-Every merge to `main` publishes a release candidate (`X.Y.Z-rc.N`, npm dist-tag `next`); merging `main` into `release` publishes the stable version to `latest`, writes `CHANGELOG.md` and tags it. Versions come from nx release and conventional commits, npm auth is Trusted Publishing with provenance, no token is stored. A PR labeled `canary` publishes `0.0.0-canary.<sha>`. Setup and details: [docs/releasing.md](docs/releasing.md). What is not built yet: [docs/backlog.md](docs/backlog.md).
+Merges to `main` publish release candidates (`X.Y.Z-rc.N`, npm dist-tag `next`; a PR labeled `skip-release` publishes nothing); merging `main` into `release` publishes the stable version to `latest`, writes `CHANGELOG.md` and tags it. Versions come from nx release and conventional commits, npm auth is Trusted Publishing with provenance, no token is stored. A PR labeled `canary` publishes `0.0.0-canary.<sha>`. Setup and details: [docs/releasing.md](docs/releasing.md). What is not built yet: [docs/backlog.md](docs/backlog.md).
 
 The site keeps building on Vercel's Git integration for now; [ADR 0002](docs/adr/0002-storybook-builds-on-vercel.md) records why and when that ends.
