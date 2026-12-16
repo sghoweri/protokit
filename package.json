@@ -1,5 +1,5 @@
 {
-  "name": "design-system",
+  "name": "protokit",
   "private": true,
   "version": "0.0.0",
   "description": "Protokit: a design system by Salem Cobalt. Publishes @protokit/tokens and @protokit/ui.",
