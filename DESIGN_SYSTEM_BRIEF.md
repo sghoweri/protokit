@@ -1,5 +1,11 @@
 # Design System Brief
 
+> **History, kept as written.** This is the brief the repo started from on 2026-10-15, before the system had a
+> name. Since then it was renamed Protokit (`@protokit/tokens`, `@protokit/ui`; ADR 0008 and ADR 0009), releases
+> are cut by nx release rather than Lerna and Auto ([docs/releasing.md](docs/releasing.md)), and the docs site and
+> Storybook are served at <https://protokit.design> ([ADR 0007](docs/adr/0007-docs-site.md)). Current decisions are in
+> [docs/adr/](docs/adr/); this file is not updated.
+
 Extracted from the job-radar project brief (§4), 2026-10-15. This repo publishes `@salemcobalt/tokens` and `@salemcobalt/ui`; job-radar is the first consumer.
 
 
