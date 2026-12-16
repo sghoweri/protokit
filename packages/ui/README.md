@@ -2,6 +2,14 @@
 
 React 19 components for Protokit: `Button`, `IconButton`, `Icon` and a shipped icon set, `Avatar` and `AvatarButton`, `BroomIcon`, `Badge`, `Card`, `Stack`, `Inline`, `Heading`, `Text`, `Kbd`, `Dialog`, `FullScreenFlow`, `Tooltip`, `Menu`, `Popover`, `PriorityNav`, `Toolbar`, `Banner`, `Spinner`, `Progress`, `Meter`, `StatusStrip`, `Tabs`, `Input`, `Textarea`, `Select`, `FileInput` and `FilePreviewDialog`, `Checkbox`, `Switch`, `Table` (with row selection), `SelectionBar`, `Toast`, `Stat`, `Chip` and `EditableChip`, `Disclosure`, `EmptyState`, `Skeleton`, `Score`, `ReasonList`, `WordDiff`, `Quote`. Requires `@protokit/tokens`.
 
+```sh
+pnpm add @protokit/ui @protokit/tokens
+```
+
+React 19 is a peer dependency. Every merge to `main` publishes a release candidate to the `next` dist-tag: `pnpm add @protokit/ui@next @protokit/tokens@next`.
+
+Docs: <https://protokit.design> · Workshop (Storybook): <https://protokit.design/workshop/> · Source and decisions: <https://github.com/sghoweri/protokit>
+
 ```ts
 import '@protokit/tokens/css'; // custom properties, light + dark
 import '@protokit/ui/fonts'; // optional: IBM Plex Sans (variable), Plex Mono and Unbounded, committed here, font-display: swap
