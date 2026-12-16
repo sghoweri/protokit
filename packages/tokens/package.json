@@ -8,6 +8,10 @@
     "url": "https://github.com/sghoweri/protokit.git",
     "directory": "packages/tokens"
   },
+  "homepage": "https://protokit.design",
+  "bugs": {
+    "url": "https://github.com/sghoweri/protokit/issues"
+  },
   "type": "module",
   "sideEffects": [
     "*.css",
