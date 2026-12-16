@@ -1,7 +1,10 @@
 # Protokit rename plan
 
 Date: 2026-11-15
-Status: planned; nothing has started. This plan carries out ADR 0008 (decisions 1 and 6) and ADR 0009 (decisions
+Status: in progress (checked 2026-12-16). Done: PR 1 (#81), S1, PR 2 (#82, first published as `@protokit/*`
+`0.2.0-rc.55`), PR 3 and PR 4 in Job Sweep, and the repository and domain moves (#83, #84; "Later (Salem)" below).
+Not done: the `main` → `release` merge that cuts the first stable `@protokit` 0.2.0 (the rest of S2), then S3 and S4.
+This plan carries out ADR 0008 (decisions 1 and 6) and ADR 0009 (decisions
 1–9; the prefix is `proto`, decision 9). It keeps the GitHub repository and the site's domain (Salem, 2026-11-15: "Keep for now, we'll
 figure out the repo and domain name later").
 
