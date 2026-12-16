@@ -15,7 +15,7 @@ Design tokens for Protokit, the design system. One Style Dictionary source (`src
 pnpm add @protokit/tokens
 ```
 
-Every merge to `main` publishes a release candidate to the `next` dist-tag: `pnpm add @protokit/tokens@next`. The React components that use these tokens are [`@protokit/ui`](https://www.npmjs.com/package/@protokit/ui).
+Merges to `main` publish release candidates to the `next` dist-tag: `pnpm add @protokit/tokens@next`. The React components that use these tokens are [`@protokit/ui`](https://www.npmjs.com/package/@protokit/ui).
 
 Docs: <https://protokit.design> · Workshop (Storybook): <https://protokit.design/workshop/> · Source and decisions: <https://github.com/sghoweri/protokit>
 
