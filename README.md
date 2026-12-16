@@ -1,6 +1,11 @@
-# design-system
+# Protokit
 
-Protokit: a design system by Salem Cobalt. Publishes `@protokit/tokens` and `@protokit/ui`, with a public docs site and Storybook. Read `DESIGN_SYSTEM_BRIEF.md` first.
+Production parts for side projects. Protokit is a design system by Salem Cobalt. It publishes `@protokit/tokens` and `@protokit/ui`.
+
+- Docs: <https://protokit.design>
+- Workshop (Storybook): <https://protokit.design/workshop/>
+- npm: [`@protokit/ui`](https://www.npmjs.com/package/@protokit/ui), [`@protokit/tokens`](https://www.npmjs.com/package/@protokit/tokens)
+- Decisions: [`docs/adr/`](docs/adr/). Not built yet: [`docs/backlog.md`](docs/backlog.md). The original brief, kept as written in October 2026 under the old name: [`DESIGN_SYSTEM_BRIEF.md`](DESIGN_SYSTEM_BRIEF.md).
 
 ```
 packages/tokens   @protokit/tokens   Style Dictionary source → CSS custom properties, Sass, TypeScript, JSON
@@ -27,6 +32,8 @@ pnpm docs         # http://localhost:4321 (docs site, dev server; no /workshop/ 
 ```sh
 pnpm add @protokit/tokens @protokit/ui
 ```
+
+The newest release candidate is on the `next` dist-tag: `pnpm add @protokit/tokens@next @protokit/ui@next`.
 
 ```ts
 import '@protokit/tokens/css';
