@@ -76,7 +76,7 @@ Versions checked on npm on 2026-11-18:
 | The component's own `--proto-*` knobs                 | `cssProperties[]`, from `@cssprop [--name=default] - description` JSDoc tags                                                                                | The CEM analyzer's own tag syntax. Seven are public today. Custom properties a component sets inline for itself (`--proto-score-fill`, `--proto-selection-bar-height`) are not knobs and are not tagged.                                                                                                                                                               |
 | Workshop stories                                      | `demos[]`: `url` = `https://protokit.design/workshop/iframe.html?id=<story-id>&viewMode=story`, `description` = "Title: Story", `source` = the stories file | 306 demos, one per story, read with Storybook's own CSF parser (`storybook/internal/csf-tools`), so the ids match `index.json`. They attach to the component the story title names (`Components/Table/Selection` → Table). The docs link the same story inside the workshop's UI (`/workshop/?path=/story/<id>`), relative so a preview deploy links its own workshop. |
 | Source                                                | `source.href`: `https://github.com/sghoweri/protokit/blob/main/packages/ui/src/…`                                                                           | `main`, not a SHA (a committed file cannot name the commit it is in), and no line anchor (it would churn the file on every edit above it).                                                                                                                                                                                                                             |
-| Status, "since"                                       | `"x-protokit": { "since": "0.1.0", "status": "…" }` on the component's declaration, from `@since` and `@status` JSDoc tags                                  | Section 3.                                                                                                                                                                                                                                                                                                                                                             |
+| Status, "since"                                       | `"x-protokit": { "since": "0.2.0", "status": "…" }` on the component's declaration, from `@since` and `@status` JSDoc tags                                  | Section 3.                                                                                                                                                                                                                                                                                                                                                             |
 
 **What is in it today:**
 
@@ -134,12 +134,11 @@ expanded union went into `type.text` instead. Without `x-protokit`, `cem validat
 **"since"** is the first stable version that shipped the component, read from git history once and written as a
 `@since` JSDoc tag on each of the 52:
 
-- `0.1.0` for the seven in the first release (`a7d1aa0`): Button, Badge, Card, Stack, Inline, Kbd and Dialog;
-- `0.2.0` for the rest, which have only shipped in 0.2.0 release candidates. 0.2.0 is the first stable they will
-  ship in.
-
-`0.1.0` was published as `@salemcobalt/ui`, and no `@protokit/ui@0.1.0` exists on npm (call 3). **Status** is read
-from `@status` tags, and none are written yet (call 2).
+- `0.2.0` for all 52. It is the first stable `@protokit/ui`, and the first stable most of them ship in.
+- Seven (Button, Badge, Card, Stack, Inline, Kbd and Dialog) first shipped in `0.1.0` (`a7d1aa0`), which was
+  published as `@salemcobalt/ui`. No `@protokit/ui@0.1.0` exists on npm, so their tag is `0.2.0` too (call 3,
+  Salem, 2026-12-20: "Reset to 0.2.0"); the lineage is recorded here and in the changelog. **Status** is read
+  from `@status` tags, and none are written yet (call 2).
 
 ## 4. What strict CEM gives up: the tool spike
 
@@ -257,8 +256,8 @@ changing a consumer.
    components are not `stable`, before the header cards show it. _Recommend: `stable` by default, `beta` for
    Logo, ProtokitMark and ProtokitLogo (added this week) and FullScreenFlow (one consumer)._
 3. **"since" for the first seven.** They shipped in `@salemcobalt/ui@0.1.0`. Keep `0.1.0` (the lineage), or reset
-   everything to `0.2.0`, the first `@protokit/ui` stable? _Recommend: keep `0.1.0` and have the header card say
-   "since 0.1.0 (as @salemcobalt/ui)"._
+   everything to `0.2.0`, the first `@protokit/ui` stable? _Decided (Salem, 2026-12-20): reset to `0.2.0`._ Call 1
+   was decided the same day: keep `x-protokit`. Calls 2, 4 and 5 are follow-ups.
 4. **A breaking-change report.** Wrap `@wc-toolkit/changelog` in a script that adds synthetic tag names in memory
    (never written to the shipped file). Run it on PRs against `main`'s manifest, and print breaking changes in the
    job summary, to inform the release label. About 20 lines plus one dev dependency. _Recommend: yes, as its own

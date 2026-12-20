@@ -31,7 +31,7 @@ export interface ButtonProps extends ComponentPropsWithRef<'button'> {
 /**
  * The one way to trigger an action. Renders a native `<button>`; `type` defaults to `button`.
  *
- * @since 0.1.0
+ * @since 0.2.0
  */
 export function Button({
   variant = 'primary',

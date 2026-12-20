@@ -21,7 +21,7 @@ export interface CardProps extends useRender.ComponentProps<'div'> {
 /**
  * A bordered surface that groups related content. Compose the inside with Stack and Inline.
  *
- * @since 0.1.0
+ * @since 0.2.0
  */
 export function Card({
   variant = 'outlined',

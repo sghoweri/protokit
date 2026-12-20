@@ -291,7 +291,7 @@
             "href": "https://github.com/sghoweri/protokit/blob/main/packages/ui/src/components/Badge/Badge.tsx"
           },
           "x-protokit": {
-            "since": "0.1.0"
+            "since": "0.2.0"
           }
         },
         {
@@ -633,7 +633,7 @@
             "href": "https://github.com/sghoweri/protokit/blob/main/packages/ui/src/components/Button/Button.tsx"
           },
           "x-protokit": {
-            "since": "0.1.0"
+            "since": "0.2.0"
           }
         },
         {
@@ -824,7 +824,7 @@
             "href": "https://github.com/sghoweri/protokit/blob/main/packages/ui/src/components/Card/Card.tsx"
           },
           "x-protokit": {
-            "since": "0.1.0"
+            "since": "0.2.0"
           }
         },
         {
@@ -1313,7 +1313,7 @@
             "href": "https://github.com/sghoweri/protokit/blob/main/packages/ui/src/components/Dialog/Dialog.tsx"
           },
           "x-protokit": {
-            "since": "0.1.0"
+            "since": "0.2.0"
           }
         },
         {
@@ -3294,7 +3294,7 @@
             "href": "https://github.com/sghoweri/protokit/blob/main/packages/ui/src/components/Inline/Inline.tsx"
           },
           "x-protokit": {
-            "since": "0.1.0"
+            "since": "0.2.0"
           }
         },
         {
@@ -3487,7 +3487,7 @@
             "href": "https://github.com/sghoweri/protokit/blob/main/packages/ui/src/components/Kbd/Kbd.tsx"
           },
           "x-protokit": {
-            "since": "0.1.0"
+            "since": "0.2.0"
           }
         },
         {
@@ -6718,7 +6718,7 @@
             "href": "https://github.com/sghoweri/protokit/blob/main/packages/ui/src/components/Stack/Stack.tsx"
           },
           "x-protokit": {
-            "since": "0.1.0"
+            "since": "0.2.0"
           }
         },
         {

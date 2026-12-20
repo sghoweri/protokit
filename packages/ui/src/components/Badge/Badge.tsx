@@ -25,7 +25,7 @@ export interface BadgeProps extends ComponentPropsWithRef<'span'> {
 /**
  * One or two words of status beside a thing. Text only; never clickable.
  *
- * @since 0.1.0
+ * @since 0.2.0
  */
 export function Badge({
   tone = 'neutral',

@@ -155,7 +155,7 @@ describe('the React mapping', () => {
       expect.objectContaining({ name: '--proto-meter-value-width', default: '4ch' }),
     ]);
     expect((byName('Button') as unknown as Record<string, unknown>)['x-protokit']).toEqual({
-      since: '0.1.0',
+      since: '0.2.0',
     });
   });
 });

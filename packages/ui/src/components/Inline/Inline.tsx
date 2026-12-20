@@ -24,7 +24,7 @@ export interface InlineProps extends ComponentPropsWithRef<'div'> {
 /**
  * Horizontal flex layout that wraps. For rows of buttons, badges, metadata and key combinations.
  *
- * @since 0.1.0
+ * @since 0.2.0
  */
 export function Inline({
   gap = 'xs',

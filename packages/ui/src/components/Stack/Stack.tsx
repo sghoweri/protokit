@@ -37,7 +37,7 @@ export interface StackProps extends ComponentPropsWithRef<'div'> {
 /**
  * Vertical flex layout with a token gap. The only way children should be spaced vertically.
  *
- * @since 0.1.0
+ * @since 0.2.0
  */
 export function Stack({
   gap = 'sm',
