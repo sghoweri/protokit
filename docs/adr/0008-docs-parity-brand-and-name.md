@@ -15,6 +15,9 @@ Salem answered the calls at the end of this ADR. Where an answer differs from th
 2. **Homepage copy: C, name-led.** "Protokit. Production parts for side projects." followed by copy A's subcopy.
    The recommendation was A; C keeps A's subcopy, so the proof and the voice are unchanged.
 3. **Display type: A.** IBM Plex Sans, tuned, with Unbounded for the wordmark and the proof strip's numerals.
+   **Amended 2026-12-20 (Salem):** the wordmark is IBM Plex Sans semibold, as shipped in PR #86 (2026-11-17). The
+   mark's ring is drawn to Plex's round letters; in Unbounded the logo is 22% wider and its wide o no longer matches
+   the ring. Unbounded stays for big numerals.
 4. **Component pages: generate all 47**, after the half-day spike (section 3, step 3).
 5. **Decisions section and `llms.txt`: accepted** (section 3, steps 4 and 7).
 6. **First stable release is `@protokit`.** No stable `@salemcobalt` 0.2.0 is cut. Section 3's step 2 is replaced:
