@@ -9,9 +9,11 @@ Production parts for side projects. Protokit is a design system by Salem Cobalt.
 
 ```
 packages/tokens   @protokit/tokens   Style Dictionary source → CSS custom properties, Sass, TypeScript, JSON
-packages/ui       @protokit/ui       React 19 components on Base UI, CSS shipped as one stylesheet
+packages/ui       @protokit/ui       React 19 components on Base UI, CSS shipped as one stylesheet, and
+                                     custom-elements.json, a manifest of every component's API
 apps/storybook    Storybook with the a11y addon on every story
-apps/docs         Docs site on Astro + Starlight; the Storybook is copied in at /workshop/
+apps/docs         Docs site on Astro + Starlight, props tables read from that manifest; the Storybook
+                  is copied in at /workshop/
 docs/             project.json (portfolio contract), ADRs, releasing.md
 ```
 
