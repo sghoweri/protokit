@@ -11,8 +11,11 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'Protokit',
-      description: 'Tokens and React components for Salem Cobalt’s side projects.',
+      description: 'Protokit. Production parts for side projects.',
       favicon: '/favicon.svg',
+      // No Open Graph image yet (ADR 0008 §4's 1200×630 card waits on the wordmark), so ask for the small card
+      // instead of Starlight's summary_large_image. Remove this once og:image is set.
+      head: [{ tag: 'meta', attrs: { name: 'twitter:card', content: 'summary' } }],
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/sghoweri/protokit' },
         { icon: 'npm', label: 'npm', href: 'https://www.npmjs.com/package/@protokit/ui' },

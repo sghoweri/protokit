@@ -1,6 +1,15 @@
 ---
 title: Protokit
-description: Tokens and React components for Salem Cobalt’s side projects, with a docs site and a Storybook workshop.
+description: >-
+  Production parts for side projects. Built app-first: a component starts in the product and graduates here when a
+  second screen needs it. Every decision is written down.
+head:
+  - tag: title
+    content: Protokit. Production parts for side projects.
+  - tag: meta
+    attrs:
+      property: og:title
+      content: Protokit. Production parts for side projects.
 template: splash
 hero:
   tagline: Tokens and accessible React components on Base UI, light and dark, comfortable and compact.
@@ -26,8 +35,9 @@ import { Card, CardGrid } from '@astrojs/starlight/components';
     colour](/foundations/color/).
   </Card>
   <Card title="Components" icon="puzzle">
-    Live examples rendered from the published package, with links into the workshop for every state. [See
-    Button](/components/button/).
+    Live examples rendered from the published package, props tables generated from its component manifest, and
+    links into the workshop for every state. See [Button](/components/button/), [Dialog](/components/dialog/)
+    and [Table](/components/table/).
   </Card>
   <Card title="Workshop" icon="storybook">
     The Storybook: every component and state in isolation, with theme, density and viewport toolbars. [Open

@@ -11,6 +11,14 @@ Design tokens for Protokit, the design system. One Style Dictionary source (`src
 
 `src/` is the source of truth. `scripts/generate-color.mjs` regenerates the color primitives and the themed color and elevation tokens from OKLCH parameters; run it only when the palette itself changes, then review the diff. `pnpm test` checks every documented text/surface pair against WCAG AA in both themes.
 
+```sh
+pnpm add @protokit/tokens
+```
+
+Merges to `main` publish release candidates to the `next` dist-tag: `pnpm add @protokit/tokens@next`. The React components that use these tokens are [`@protokit/ui`](https://www.npmjs.com/package/@protokit/ui).
+
+Docs: <https://protokit.design> · Workshop (Storybook): <https://protokit.design/workshop/> · Source and decisions: <https://github.com/sghoweri/protokit>
+
 ## Layering
 
 `--proto-z-*` is one ordered ladder; every fixed or portaled surface in `@protokit/ui` takes its `z-index` from it and

@@ -1,12 +1,19 @@
-# design-system
+# Protokit
 
-Protokit: a design system by Salem Cobalt. Publishes `@protokit/tokens` and `@protokit/ui`, with a public docs site and Storybook. Read `DESIGN_SYSTEM_BRIEF.md` first.
+Production parts for side projects. Protokit is a design system by Salem Cobalt. It publishes `@protokit/tokens` and `@protokit/ui`.
+
+- Docs: <https://protokit.design>
+- Workshop (Storybook): <https://protokit.design/workshop/>
+- npm: [`@protokit/ui`](https://www.npmjs.com/package/@protokit/ui), [`@protokit/tokens`](https://www.npmjs.com/package/@protokit/tokens)
+- Decisions: [`docs/adr/`](docs/adr/). Not built yet: [`docs/backlog.md`](docs/backlog.md).
 
 ```
 packages/tokens   @protokit/tokens   Style Dictionary source → CSS custom properties, Sass, TypeScript, JSON
-packages/ui       @protokit/ui       React 19 components on Base UI, CSS shipped as one stylesheet
+packages/ui       @protokit/ui       React 19 components on Base UI, CSS shipped as one stylesheet, and
+                                     custom-elements.json, a manifest of every component's API
 apps/storybook    Storybook with the a11y addon on every story
-apps/docs         Docs site on Astro + Starlight; the Storybook is copied in at /workshop/
+apps/docs         Docs site on Astro + Starlight, props tables read from that manifest; the Storybook
+                  is copied in at /workshop/
 docs/             project.json (portfolio contract), ADRs, releasing.md
 ```
 
@@ -27,6 +34,8 @@ pnpm docs         # http://localhost:4321 (docs site, dev server; no /workshop/ 
 ```sh
 pnpm add @protokit/tokens @protokit/ui
 ```
+
+The newest release candidate is on the `next` dist-tag: `pnpm add @protokit/tokens@next @protokit/ui@next`.
 
 ```ts
 import '@protokit/tokens/css';
@@ -55,6 +64,6 @@ the npm dependencies current.
 
 ## Release
 
-Every merge to `main` publishes a release candidate (`X.Y.Z-rc.N`, npm dist-tag `next`); merging `main` into `release` publishes the stable version to `latest`, writes `CHANGELOG.md` and tags it. Versions come from nx release and conventional commits, npm auth is Trusted Publishing with provenance, no token is stored. A PR labeled `canary` publishes `0.0.0-canary.<sha>`. Setup and details: [docs/releasing.md](docs/releasing.md). What is not built yet: [docs/backlog.md](docs/backlog.md).
+Merges to `main` publish release candidates (`X.Y.Z-rc.N`, npm dist-tag `next`; a PR labeled `skip-release` publishes nothing); merging `main` into `release` publishes the stable version to `latest`, writes `CHANGELOG.md` and tags it. Versions come from nx release and conventional commits, npm auth is Trusted Publishing with provenance, no token is stored. A PR labeled `canary` publishes `0.0.0-canary.<sha>`. Setup and details: [docs/releasing.md](docs/releasing.md). What is not built yet: [docs/backlog.md](docs/backlog.md).
 
 The site keeps building on Vercel's Git integration for now; [ADR 0002](docs/adr/0002-storybook-builds-on-vercel.md) records why and when that ends.
