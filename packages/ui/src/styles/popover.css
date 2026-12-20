@@ -1,0 +1,162 @@
+/* ---- Popover --------------------------------------------------------------- */
+.c-proto-popover__positioner {
+  z-index: var(--proto-z-dropdown);
+  outline: 0;
+}
+/* A Dialog opened from inside the popover (Base UI nests its portal next to this positioner) stacks above it: while
+   one is open the popover drops to the backdrop layer, and the dialog's own scrim, later in the DOM, covers it. */
+.c-proto-popover__positioner:has(~ * .c-proto-dialog__popup) {
+  z-index: var(--proto-z-backdrop);
+}
+/* Menu's surface: raised background, hairline border, large radius, elevation 2. */
+.c-proto-popover {
+  position: relative;
+  box-sizing: border-box;
+  inline-size: max-content;
+  max-inline-size: min(100vw - 2 * var(--proto-spacing-md), 360px);
+  max-block-size: var(--available-height);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* `.c-proto-popover__scroll` scrolls */
+  padding: var(--proto-spacing-md);
+  border-radius: var(--proto-radius-lg);
+  background: var(--proto-color-surface-raised);
+  --proto-color-surface-hover: var(--proto-color-surface-raised-hover);
+  --proto-color-surface-active: var(--proto-color-surface-raised-active);
+  color: var(--proto-color-text-default);
+  border: var(--proto-border-width-hairline) solid var(--proto-color-border-default);
+  box-shadow: var(--proto-elevation-2);
+  font-family: var(--proto-font-family-sans);
+  font-size: var(--proto-font-size-sm);
+  line-height: var(--proto-font-line-height-normal);
+  outline: 0;
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity var(--proto-duration-fast) var(--proto-ease-enter),
+    scale var(--proto-duration-fast) var(--proto-ease-enter);
+}
+/* With an arrow the popup must not clip it. */
+.c-proto-popover:has(> .c-proto-popover__arrow) {
+  overflow: visible;
+}
+/* The popup's content scrolls in `.c-proto-popover__scroll`, which Popover renders around the children (the arrow stays
+   outside it), so a panel with an arrow scrolls too. As in the default Dialog (dialog.css), it runs out over the
+   popup's padding (all of it in the block axis, the bleed in the inline axis) and pads itself back by the same
+   amounts: the content stays where it was and an overlay thumb (about 6px, drawn about 2px in) is centred in the 16px
+   side padding, 8px from the popup's edge. */
+.c-proto-popover__scroll {
+  --_thumb: 6px;
+  --_thumb-inset: 2px;
+  --_bleed: calc(var(--proto-spacing-md) / 2 + var(--_thumb) / 2 + var(--_thumb-inset));
+  position: relative; /* the × is placed against it, so it scrolls away with the title as it did */
+  flex: 1 1 auto;
+  min-block-size: 0;
+  margin: calc(-1 * var(--proto-spacing-md)) calc(-1 * var(--_bleed));
+  padding: var(--proto-spacing-md) var(--_bleed);
+  overflow: hidden auto; /* vertical only: a 44px touch target on an edge button must not scroll it sideways */
+  overscroll-behavior: contain;
+}
+/* The scroller's inline end is the bleed short of the popup's padding edge, so the × keeps its corner. */
+.c-proto-popover__scroll > .c-proto-popover__close {
+  inset-inline-end: calc(var(--proto-spacing-xs) - var(--proto-spacing-md) + var(--_bleed));
+}
+.c-proto-popover[data-starting-style],
+.c-proto-popover[data-ending-style] {
+  opacity: 0;
+  scale: 0.97;
+}
+.c-proto-popover[data-ending-style] {
+  transition-timing-function: var(--proto-ease-exit);
+}
+.c-proto-popover[data-instant] {
+  transition: none;
+}
+.c-proto-popover__title {
+  margin: 0;
+  font-size: var(--proto-font-size-md);
+  line-height: var(--proto-font-line-height-snug);
+  font-weight: var(--proto-font-weight-semibold);
+  text-wrap-style: balance;
+}
+.c-proto-popover__title:has(~ .c-proto-popover__close),
+.c-proto-popover__close ~ .c-proto-popover__title {
+  padding-inline-end: var(--proto-spacing-xl);
+}
+.c-proto-popover__description {
+  margin: var(--proto-spacing-2xs) 0 0;
+  color: var(--proto-color-text-muted);
+  text-wrap-style: pretty;
+}
+.c-proto-popover__close {
+  position: absolute;
+  inset-block-start: var(--proto-spacing-xs);
+  inset-inline-end: var(--proto-spacing-xs);
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--proto-size-control-sm);
+  block-size: var(--proto-size-control-sm);
+  padding: 0;
+  border: 0;
+  border-radius: var(--proto-radius-md);
+  background: transparent;
+  color: var(--proto-color-text-muted);
+  cursor: pointer;
+}
+.c-proto-popover__close:hover {
+  background: var(--proto-color-surface-hover);
+  color: var(--proto-color-text-default);
+}
+.c-proto-popover__close:focus-visible {
+  outline: var(--proto-border-width-focus) solid var(--proto-color-border-focus);
+  outline-offset: calc(-1 * var(--proto-border-width-focus));
+}
+/* A 16×8 tip with the popup's fill and border, placed by Base UI on the side facing the trigger. It overlaps
+   the popup's border by one hairline so the border does not run across its base. */
+.c-proto-popover__arrow {
+  --_w: 16px;
+  --_h: 8px;
+  display: block;
+  inline-size: var(--_w);
+  block-size: calc(var(--_h) + var(--proto-border-width-hairline));
+  overflow: clip;
+  pointer-events: none;
+}
+.c-proto-popover__arrow::before {
+  content: '';
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 50%;
+  box-sizing: border-box;
+  inline-size: calc(var(--_h) * 1.4142);
+  block-size: calc(var(--_h) * 1.4142);
+  background: var(--proto-color-surface-raised);
+  border: var(--proto-border-width-hairline) solid var(--proto-color-border-default);
+  translate: -50% 50%;
+  rotate: 45deg;
+}
+.c-proto-popover__arrow[data-side='top'] {
+  inset-block-end: calc(-1 * var(--_h));
+  rotate: 180deg;
+}
+.c-proto-popover__arrow[data-side='bottom'] {
+  inset-block-start: calc(-1 * var(--_h));
+}
+.c-proto-popover__arrow[data-side='left'],
+.c-proto-popover__arrow[data-side='inline-start'] {
+  inset-inline-end: calc(-1 * (var(--_w) + var(--_h)) / 2);
+  rotate: 90deg;
+}
+.c-proto-popover__arrow[data-side='right'],
+.c-proto-popover__arrow[data-side='inline-end'] {
+  inset-inline-start: calc(-1 * (var(--_w) + var(--_h)) / 2);
+  rotate: -90deg;
+}
+@media (prefers-reduced-motion: reduce) {
+  .c-proto-popover {
+    transition-duration: 0ms;
+  }
+  .c-proto-popover[data-starting-style],
+  .c-proto-popover[data-ending-style] {
+    scale: none;
+  }
+}

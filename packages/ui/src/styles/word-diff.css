@@ -1,0 +1,50 @@
+/* ---- WordDiff -------------------------------------------------------------- */
+/* Strike-through and underline carry the meaning; the tint only groups the words. Both lines are 3:1 on their tint
+   (diff.*-stroke on diff.*-wash) in light and dark. */
+.c-proto-word-diff {
+  margin: 0;
+  font-family: var(--proto-font-family-sans);
+  font-size: var(--proto-font-size-sm);
+  line-height: var(--proto-font-line-height-normal);
+  color: var(--proto-color-text-default);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.c-proto-word-diff[data-size='md'] {
+  font-size: var(--proto-font-size-md);
+}
+p.c-proto-word-diff:not([data-family='mono']),
+div.c-proto-word-diff:not([data-family='mono']) {
+  max-inline-size: var(--proto-font-measure);
+}
+/* Code and structured text: the mono face, full width, tabs as two columns. */
+.c-proto-word-diff[data-family='mono'] {
+  font-family: var(--proto-font-family-mono);
+  tab-size: 2;
+}
+.c-proto-word-diff__added,
+.c-proto-word-diff__removed {
+  padding-inline: var(--proto-spacing-3xs);
+  border-radius: var(--proto-radius-xs);
+  text-decoration-thickness: var(--proto-border-width-focus);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.c-proto-word-diff__added {
+  background: var(--proto-color-diff-added-wash);
+  color: var(--proto-color-text-default);
+  text-decoration-line: underline;
+  text-decoration-color: var(--proto-color-diff-added-stroke);
+  text-underline-offset: 0.2em;
+}
+.c-proto-word-diff__removed {
+  background: var(--proto-color-diff-removed-wash);
+  color: var(--proto-color-text-muted);
+  text-decoration-line: line-through;
+  text-decoration-color: var(--proto-color-diff-removed-stroke);
+}
+/* In mono, side padding would push every later character off its column. */
+.c-proto-word-diff[data-family='mono'] .c-proto-word-diff__added,
+.c-proto-word-diff[data-family='mono'] .c-proto-word-diff__removed {
+  padding-inline: 0;
+}

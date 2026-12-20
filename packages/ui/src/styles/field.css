@@ -1,0 +1,518 @@
+/* ---- Field (Input, Textarea, Select) --------------------------------------- */
+.c-proto-field {
+  --_h: var(--proto-size-control-md);
+  --_px: var(--proto-spacing-sm);
+  --_radius: var(--proto-radius-md);
+  --_fs: var(--proto-font-size-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--proto-spacing-2xs);
+  min-inline-size: 0;
+  font-family: var(--proto-font-family-sans);
+  font-size: var(--proto-font-size-sm);
+  line-height: var(--proto-font-line-height-ui);
+  color: var(--proto-color-text-default);
+}
+.c-proto-field[data-size='sm'] {
+  --_h: var(--proto-size-control-sm);
+  --_px: var(--proto-spacing-xs);
+  --_radius: var(--proto-radius-sm);
+}
+.c-proto-field[data-size='lg'] {
+  --_h: var(--proto-size-control-lg);
+  --_px: var(--proto-spacing-md);
+  --_fs: var(--proto-font-size-md);
+}
+.c-proto-field__label {
+  font-weight: var(--proto-font-weight-medium);
+  cursor: default;
+}
+.c-proto-field[data-disabled] .c-proto-field__label {
+  color: var(--proto-color-text-subtle);
+}
+.c-proto-field__required {
+  margin-inline-start: var(--proto-spacing-3xs);
+  color: var(--proto-color-danger-text);
+}
+.c-proto-field__description {
+  margin: 0;
+  color: var(--proto-color-text-muted);
+  font-size: var(--proto-font-size-xs);
+  text-wrap-style: pretty;
+}
+/* The error's live region is always in the tree; empty, it leaves the flex flow so the field's gap stays as it was. */
+.c-proto-field__error-region:empty {
+  position: absolute;
+}
+.c-proto-field__error {
+  margin: 0;
+  color: var(--proto-color-danger-text);
+  font-size: var(--proto-font-size-xs);
+  text-wrap-style: pretty;
+}
+/* Input */
+.c-proto-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
+}
+.c-proto-input {
+  appearance: none;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  block-size: var(--_h);
+  margin: 0;
+  padding-block: 0;
+  padding-inline: var(--_px);
+  border: var(--proto-border-width-hairline) solid var(--proto-color-border-strong);
+  border-radius: var(--_radius);
+  background: var(--proto-color-surface-default);
+  color: var(--proto-color-text-default);
+  font: inherit;
+  font-size: var(--_fs);
+  line-height: var(--proto-font-line-height-ui);
+  /* A value or placeholder longer than the field ends in an ellipsis, like the Select's value, instead of being cut
+     mid-letter. Browsers drop it while the field has focus, so typing and the caret scroll as usual. */
+  text-overflow: ellipsis;
+  transition:
+    border-color var(--proto-duration-fast) var(--proto-ease-standard),
+    background-color var(--proto-duration-fast) var(--proto-ease-standard);
+}
+.c-proto-input::placeholder {
+  color: var(--proto-color-text-subtle);
+  opacity: 1;
+}
+.c-proto-input:hover:not(:disabled) {
+  border-color: var(--proto-color-text-muted);
+}
+.c-proto-input:focus-visible {
+  border-color: var(--proto-color-border-focus);
+  outline-offset: 0;
+}
+.c-proto-input[data-invalid] {
+  border-color: var(--proto-color-danger-solid);
+}
+.c-proto-input:disabled {
+  background: var(--proto-color-surface-sunken);
+  color: var(--proto-color-text-subtle);
+  cursor: not-allowed;
+}
+/* Native date, time and number fields: same box, tabular digits, the picker indicator at the end edge. */
+.c-proto-input:is(
+  [type='date'],
+  [type='time'],
+  [type='datetime-local'],
+  [type='month'],
+  [type='week'],
+  [type='number']
+) {
+  font-variant-numeric: tabular-nums;
+}
+.c-proto-input::-webkit-date-and-time-value {
+  min-block-size: 1lh;
+  text-align: start;
+}
+.c-proto-input::-webkit-calendar-picker-indicator {
+  margin-inline-start: var(--proto-spacing-xs);
+  padding: 0;
+  opacity: 0.7;
+  cursor: pointer;
+}
+.c-proto-input::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+.c-proto-input-wrap[data-icon-start] > .c-proto-input {
+  padding-inline-start: calc(var(--_px) + var(--proto-size-icon-md) + var(--proto-spacing-xs));
+}
+.c-proto-input-wrap[data-icon-end] > .c-proto-input {
+  padding-inline-end: calc(var(--_px) + var(--proto-size-icon-md) + var(--proto-spacing-xs));
+}
+.c-proto-input__icon {
+  position: absolute;
+  inset-block-start: 50%;
+  translate: 0 -50%;
+  display: inline-flex;
+  inline-size: var(--proto-size-icon-md);
+  block-size: var(--proto-size-icon-md);
+  color: var(--proto-color-text-muted);
+  pointer-events: none;
+}
+.c-proto-input__icon[data-side='start'] {
+  inset-inline-start: var(--_px);
+}
+.c-proto-input__icon[data-side='end'] {
+  inset-inline-end: var(--_px);
+}
+.c-proto-input__icon > svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+/* Textarea */
+.c-proto-textarea {
+  block-size: auto;
+  min-block-size: var(--_h);
+  padding-block: var(--proto-spacing-xs);
+  line-height: var(--proto-font-line-height-normal);
+  resize: vertical;
+}
+.c-proto-textarea[data-resize='none'] {
+  resize: none;
+}
+/* autoSize: as tall as the content, never shorter than `rows` lines (--_rows, set inline). */
+.c-proto-textarea[data-autosize] {
+  field-sizing: content;
+  min-block-size: max(
+    var(--_h),
+    calc(var(--_rows, 1) * 1lh + 2 * var(--proto-spacing-xs) + 2 * var(--proto-border-width-hairline))
+  );
+  overflow-y: hidden;
+}
+.c-proto-textarea[data-variant='code'] {
+  font-family: var(--proto-font-family-mono);
+  font-size: calc(var(--_fs) * 0.95);
+  line-height: var(--proto-font-line-height-normal);
+  tab-size: 2;
+  hyphens: none;
+  overflow-wrap: normal;
+}
+.c-proto-textarea[wrap='off'] {
+  white-space: pre;
+  overflow-x: auto;
+}
+/* Select */
+/* iOS Safari zooms the page when a focused text field's font is under 16px, and stays zoomed. On touch screens,
+   text fields render at 16px or more; mouse-and-keyboard density is unchanged. 16px is Safari's threshold, not a
+   design value, so it is a literal. Disabling zoom in the viewport meta instead would also block pinch-zoom. */
+@media (pointer: coarse) {
+  .c-proto-input,
+  .c-proto-textarea[data-variant='code'] {
+    font-size: max(16px, var(--_fs));
+  }
+}
+.c-proto-select__wrap {
+  position: relative;
+  display: inline-flex;
+  max-inline-size: 100%;
+  align-self: flex-start;
+}
+.c-proto-select__wrap[data-full-width] {
+  display: flex;
+  align-self: stretch;
+}
+.c-proto-select {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--proto-spacing-xs);
+  min-inline-size: 160px;
+  max-inline-size: 100%;
+  block-size: var(--_h);
+  margin: 0;
+  padding-inline: var(--_px) var(--proto-spacing-xs);
+  border: var(--proto-border-width-hairline) solid var(--proto-color-border-strong);
+  border-radius: var(--_radius);
+  background: var(--proto-color-surface-default);
+  color: var(--proto-color-text-default);
+  font: inherit;
+  font-size: var(--_fs);
+  line-height: 1;
+  text-align: start;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  align-self: flex-start;
+  transition:
+    border-color var(--proto-duration-fast) var(--proto-ease-standard),
+    background-color var(--proto-duration-fast) var(--proto-ease-standard);
+}
+.c-proto-select[data-full-width] {
+  inline-size: 100%;
+  align-self: stretch;
+}
+/* Room for the × between the value and the chevron. The clear button is a sibling, never nested in the trigger. */
+.c-proto-select[data-clearable] > .c-proto-select__icon {
+  margin-inline-start: calc(var(--proto-size-icon-lg) + var(--proto-spacing-2xs));
+}
+.c-proto-select__clear {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: calc(var(--proto-spacing-xs) + var(--proto-size-icon-md) + var(--proto-spacing-2xs));
+  translate: 0 -50%;
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--proto-size-icon-lg);
+  block-size: var(--proto-size-icon-lg);
+  padding: 0;
+  border: 0;
+  border-radius: var(--proto-radius-sm);
+  background: transparent;
+  color: var(--proto-color-text-muted);
+  cursor: pointer;
+}
+.c-proto-select__clear:hover {
+  background: var(--proto-color-surface-hover);
+  color: var(--proto-color-text-default);
+}
+.c-proto-select:hover:not([data-disabled]) {
+  border-color: var(--proto-color-text-muted);
+}
+.c-proto-select[data-popup-open] {
+  background: var(--proto-color-surface-hover);
+}
+.c-proto-select:focus-visible {
+  border-color: var(--proto-color-border-focus);
+  outline-offset: 0;
+}
+.c-proto-select[data-invalid] {
+  border-color: var(--proto-color-danger-solid);
+}
+.c-proto-select[data-disabled] {
+  background: var(--proto-color-surface-sunken);
+  color: var(--proto-color-text-subtle);
+  cursor: not-allowed;
+}
+/* The value clips for the ellipsis, so it needs a real line box: the trigger's line-height of 1 cut off descenders
+   ("Any age"). Same fix as .c-proto-chip__label. */
+.c-proto-select__value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: var(--proto-font-line-height-ui);
+}
+.c-proto-select__value[data-placeholder] {
+  color: var(--proto-color-text-subtle);
+}
+.c-proto-select__icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--proto-color-text-muted);
+}
+.c-proto-select__positioner {
+  z-index: var(--proto-z-dropdown);
+  outline: 0;
+}
+/* At least as wide as the trigger; at most the text measure or the room the positioner reports, whichever is less,
+   so long options wrap instead of stretching the popup across the page. */
+.c-proto-select__popup {
+  box-sizing: border-box;
+  min-inline-size: var(--anchor-width);
+  max-inline-size: min(var(--available-width), var(--proto-font-measure));
+  max-block-size: var(--available-height);
+  overflow: auto;
+  padding: var(--proto-spacing-2xs);
+  border-radius: var(--proto-radius-lg);
+  background: var(--proto-color-surface-raised);
+  /* Hover and pressed washes inside a raised surface use the raised tokens, so they show against it (docs/adr/0003). */
+  --proto-color-surface-hover: var(--proto-color-surface-raised-hover);
+  --proto-color-surface-active: var(--proto-color-surface-raised-active);
+  color: var(--proto-color-text-default);
+  border: var(--proto-border-width-hairline) solid var(--proto-color-border-default);
+  box-shadow: var(--proto-elevation-2);
+  font-family: var(--proto-font-family-sans);
+  font-size: var(--proto-font-size-sm);
+  line-height: var(--proto-font-line-height-ui);
+  outline: 0;
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity var(--proto-duration-fast) var(--proto-ease-enter),
+    scale var(--proto-duration-fast) var(--proto-ease-enter);
+}
+.c-proto-select__popup[data-starting-style],
+.c-proto-select__popup[data-ending-style] {
+  opacity: 0;
+  scale: 0.97;
+}
+/* The row track centres in the item's min height; the check and the text start at its top, so on an option that
+   wraps the check sits on the first line. */
+.c-proto-select__item {
+  display: grid;
+  grid-template-columns: var(--proto-size-icon-md) 1fr;
+  align-content: center;
+  align-items: start;
+  column-gap: var(--proto-spacing-xs);
+  box-sizing: border-box;
+  min-block-size: var(--proto-size-control-sm);
+  padding-inline: var(--proto-spacing-xs);
+  padding-block: var(--proto-spacing-2xs);
+  border-radius: var(--proto-radius-sm);
+  cursor: pointer;
+  user-select: none;
+  outline: 0;
+}
+.c-proto-select__item[data-highlighted] {
+  background: var(--proto-color-surface-hover);
+}
+.c-proto-select__item[data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.c-proto-select__indicator {
+  grid-column: 1;
+  display: inline-flex;
+  align-items: center;
+  block-size: 1lh;
+  color: var(--proto-color-accent-text);
+}
+.c-proto-select__item-text {
+  grid-column: 2;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  text-wrap-style: pretty;
+}
+.c-proto-select__group-label {
+  padding: var(--proto-spacing-2xs) var(--proto-spacing-xs);
+  color: var(--proto-color-text-muted);
+  font-size: var(--proto-font-size-xs);
+  font-weight: var(--proto-font-weight-medium);
+  letter-spacing: var(--proto-font-tracking-wide);
+  text-transform: uppercase;
+}
+/* Checkbox and Switch share a labelled row */
+.c-proto-choice {
+  --_gap: var(--proto-spacing-xs);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: var(--_gap);
+  row-gap: var(--proto-spacing-3xs);
+  inline-size: fit-content;
+  font-family: var(--proto-font-family-sans);
+  font-size: var(--proto-font-size-sm);
+  line-height: var(--proto-font-line-height-ui);
+  color: var(--proto-color-text-default);
+}
+.c-proto-choice__control {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: start;
+  cursor: pointer;
+  user-select: none;
+}
+.c-proto-choice[data-label-position='start'] {
+  grid-template-columns: 1fr auto;
+  inline-size: 100%;
+}
+.c-proto-choice[data-label-position='start'] > .c-proto-choice__control > .c-proto-switch {
+  order: 1;
+}
+.c-proto-choice[data-disabled] {
+  color: var(--proto-color-text-subtle);
+}
+.c-proto-choice[data-disabled] > .c-proto-choice__control {
+  cursor: not-allowed;
+}
+.c-proto-choice__label {
+  padding-block: calc((var(--proto-size-icon-lg) - 1lh) / 2);
+}
+.c-proto-choice__description {
+  grid-column: 2;
+  color: var(--proto-color-text-muted);
+  font-size: var(--proto-font-size-xs);
+  text-wrap-style: pretty;
+}
+.c-proto-choice[data-label-position='start'] > .c-proto-choice__description {
+  grid-column: 1;
+}
+.c-proto-choice[data-disabled] > .c-proto-choice__description {
+  color: var(--proto-color-text-subtle);
+}
+.c-proto-checkbox {
+  box-sizing: border-box;
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--proto-size-icon-lg);
+  block-size: var(--proto-size-icon-lg);
+  margin: 0;
+  padding: 0;
+  border: var(--proto-border-width-hairline) solid var(--proto-color-border-strong);
+  border-radius: var(--proto-radius-sm);
+  background: var(--proto-color-surface-default);
+  color: var(--proto-color-text-on-accent);
+  cursor: inherit;
+  transition:
+    background-color var(--proto-duration-fast) var(--proto-ease-standard),
+    border-color var(--proto-duration-fast) var(--proto-ease-standard);
+}
+.c-proto-checkbox:hover:not([data-disabled]) {
+  border-color: var(--proto-color-text-muted);
+}
+.c-proto-checkbox[data-checked],
+.c-proto-checkbox[data-indeterminate] {
+  background: var(--proto-color-accent-default);
+  border-color: var(--proto-color-accent-default);
+}
+.c-proto-checkbox[data-invalid] {
+  border-color: var(--proto-color-danger-solid);
+}
+.c-proto-checkbox[data-disabled] {
+  opacity: 0.5;
+}
+.c-proto-checkbox__indicator {
+  display: inline-grid;
+  place-items: center;
+}
+.c-proto-checkbox__dash,
+.c-proto-checkbox[data-indeterminate] .c-proto-checkbox__check {
+  display: none;
+}
+.c-proto-checkbox[data-indeterminate] .c-proto-checkbox__dash {
+  display: inline-block;
+}
+.c-proto-switch {
+  --_w: 36px;
+  --_h: var(--proto-size-icon-lg);
+  --_pad: 2px;
+  box-sizing: border-box;
+  position: relative;
+  display: inline-block;
+  inline-size: var(--_w);
+  block-size: var(--_h);
+  margin: 0;
+  padding: var(--_pad);
+  border: 0;
+  border-radius: var(--proto-radius-full);
+  background: var(--proto-color-border-strong);
+  cursor: inherit;
+  transition: background-color var(--proto-duration-fast) var(--proto-ease-standard);
+}
+.c-proto-switch:hover:not([data-disabled]) {
+  background: var(--proto-color-text-muted);
+}
+.c-proto-switch[data-checked] {
+  background: var(--proto-color-accent-default);
+}
+.c-proto-switch[data-checked]:hover:not([data-disabled]) {
+  background: var(--proto-color-accent-hover);
+}
+.c-proto-switch[data-disabled] {
+  opacity: 0.5;
+}
+.c-proto-switch__thumb {
+  display: block;
+  inline-size: calc(var(--_h) - 2 * var(--_pad));
+  block-size: calc(var(--_h) - 2 * var(--_pad));
+  border-radius: var(--proto-radius-full);
+  background: var(--proto-color-surface-default);
+  box-shadow: var(--proto-elevation-1);
+  transition: translate var(--proto-duration-fast) var(--proto-ease-standard);
+}
+.c-proto-switch[data-checked] > .c-proto-switch__thumb {
+  translate: calc(var(--_w) - var(--_h)) 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .c-proto-input,
+  .c-proto-select,
+  .c-proto-select__popup,
+  .c-proto-checkbox,
+  .c-proto-switch,
+  .c-proto-switch__thumb {
+    transition: none;
+  }
+  .c-proto-select__popup[data-starting-style],
+  .c-proto-select__popup[data-ending-style] {
+    scale: none;
+  }
+}

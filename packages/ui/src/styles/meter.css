@@ -1,0 +1,98 @@
+/* ---- Meter ----------------------------------------------------------------- */
+/* A static amount on a bar (role="meter"). Every tone's fill is ≥ 3:1 against the surface.active track and every
+   surface, washes included, in both themes (tokens contrast test). The value text is always drawn, so the bar is
+   never the only carrier of the number. */
+.c-proto-meter {
+  --_fill: var(--proto-color-accent-default);
+  --_h: 12px;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: var(--proto-spacing-sm);
+  row-gap: var(--proto-spacing-2xs);
+  align-items: baseline;
+  min-inline-size: 0;
+  font-family: var(--proto-font-family-sans);
+  font-size: var(--proto-font-size-sm);
+  line-height: var(--proto-font-line-height-ui);
+  color: var(--proto-color-text-default);
+}
+.c-proto-meter[data-size='sm'] {
+  --_h: 8px;
+}
+.c-proto-meter[data-tone='success'] {
+  --_fill: var(--proto-color-success-solid);
+}
+.c-proto-meter[data-tone='warning'] {
+  --_fill: var(--proto-color-warning-solid);
+}
+.c-proto-meter[data-tone='danger'] {
+  --_fill: var(--proto-color-danger-solid);
+}
+.c-proto-meter[data-tone='neutral'] {
+  --_fill: var(--proto-color-text-muted);
+}
+.c-proto-meter__label {
+  grid-column: 1;
+  min-inline-size: 0;
+  font-weight: var(--proto-font-weight-medium);
+}
+.c-proto-meter__value {
+  grid-column: 2;
+  color: var(--proto-color-text-muted);
+  font-size: var(--proto-font-size-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  white-space: nowrap;
+}
+.c-proto-meter__track {
+  grid-column: 1 / -1;
+  position: relative;
+  block-size: var(--_h);
+  overflow: hidden;
+  border-radius: var(--proto-radius-full);
+  background: var(--proto-color-surface-active);
+}
+.c-proto-meter__fill {
+  block-size: 100%;
+  border-radius: inherit;
+  background: var(--_fill);
+  /* Moves only when the value changes; the first render draws it in place (the data motion, as Score's ring). */
+  transition: width var(--proto-duration-data) var(--proto-ease-data);
+}
+/* With a mark the part is solid from the start and the rest of the fill is hatched in the same tone: the stripes
+   keep 3:1 on the track, and the solid/hatched difference, not a second colour, tells the two apart. */
+.c-proto-meter[data-marked] .c-proto-meter__fill {
+  background: repeating-linear-gradient(135deg, var(--_fill) 0 2px, transparent 2px 4px);
+}
+.c-proto-meter__mark {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: var(--_mark);
+  border-radius: inherit;
+  background: var(--_fill);
+  transition: inline-size var(--proto-duration-data) var(--proto-ease-data);
+}
+/* inline: value then bar on one line, for a table cell. The value column has a set width so the bars in a column
+   start at the same x and compare; set --proto-meter-value-width on the table for longer numbers. */
+.c-proto-meter[data-layout='inline'] {
+  grid-template-columns: var(--proto-meter-value-width, 4ch) minmax(3rem, 1fr);
+  align-items: center;
+}
+.c-proto-meter[data-layout='inline'] > .c-proto-meter__value {
+  grid-column: 1;
+  grid-row: 1;
+  color: inherit;
+  font-size: inherit;
+}
+.c-proto-meter[data-layout='inline'] > .c-proto-meter__track {
+  grid-column: 2;
+  grid-row: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .c-proto-meter__fill,
+  .c-proto-meter__mark {
+    transition: none;
+  }
+}

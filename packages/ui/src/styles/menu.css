@@ -1,0 +1,167 @@
+/* ---- Menu ------------------------------------------------------------------ */
+.c-proto-menu__positioner {
+  z-index: var(--proto-z-dropdown);
+  outline: 0;
+}
+.c-proto-menu {
+  --_item-h: var(--proto-size-control-sm);
+  box-sizing: border-box;
+  min-inline-size: 180px;
+  max-inline-size: min(100vw - 2 * var(--proto-spacing-md), 320px);
+  max-block-size: var(--available-height);
+  overflow: hidden auto; /* vertical only: a 44px touch target on an edge button must not scroll it sideways */
+  padding: var(--proto-spacing-2xs);
+  border-radius: var(--proto-radius-lg);
+  background: var(--proto-color-surface-raised);
+  /* Hover and pressed washes inside a raised surface use the raised tokens, so they show against it (docs/adr/0003). */
+  --proto-color-surface-hover: var(--proto-color-surface-raised-hover);
+  --proto-color-surface-active: var(--proto-color-surface-raised-active);
+  color: var(--proto-color-text-default);
+  border: var(--proto-border-width-hairline) solid var(--proto-color-border-default);
+  box-shadow: var(--proto-elevation-2);
+  font-family: var(--proto-font-family-sans);
+  font-size: var(--proto-font-size-sm);
+  line-height: var(--proto-font-line-height-ui);
+  outline: 0;
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity var(--proto-duration-fast) var(--proto-ease-enter),
+    scale var(--proto-duration-fast) var(--proto-ease-enter);
+}
+.c-proto-menu[data-starting-style],
+.c-proto-menu[data-ending-style] {
+  opacity: 0;
+  scale: 0.97;
+}
+.c-proto-menu[data-ending-style] {
+  transition-timing-function: var(--proto-ease-exit);
+}
+.c-proto-menu[data-instant] {
+  transition: none;
+}
+.c-proto-menu__item {
+  display: grid;
+  grid-template-columns: var(--proto-size-icon-md) 1fr auto;
+  align-items: center;
+  column-gap: var(--proto-spacing-xs);
+  box-sizing: border-box;
+  min-block-size: var(--_item-h);
+  padding-inline: var(--proto-spacing-xs);
+  padding-block: var(--proto-spacing-2xs);
+  border-radius: var(--proto-radius-sm);
+  color: var(--proto-color-text-default);
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  outline: 0;
+}
+/* A Menu.Item rendered as a native button (`nativeButton render={<button type="submit" />}`) keeps the item's look. */
+.c-proto-menu__item:where(button) {
+  inline-size: 100%;
+  margin: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: start;
+}
+.c-proto-menu__item[data-highlighted] {
+  background: var(--proto-color-surface-hover);
+}
+.c-proto-menu__item:active:not([data-disabled]) {
+  background: var(--proto-color-surface-active);
+}
+.c-proto-menu__item[data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.c-proto-menu__item[data-tone='danger'] {
+  color: var(--proto-color-danger-text);
+}
+.c-proto-menu__item[data-tone='danger'][data-highlighted] {
+  background: var(--proto-color-danger-subtle);
+}
+.c-proto-menu__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--proto-size-icon-md);
+  block-size: var(--proto-size-icon-md);
+  color: var(--proto-color-text-muted);
+}
+.c-proto-menu__item[data-tone='danger'] > .c-proto-menu__icon {
+  color: inherit;
+}
+.c-proto-menu__indicator {
+  grid-column: 1;
+  color: var(--proto-color-accent-text);
+}
+.c-proto-menu__item[data-unchecked] > .c-proto-menu__label {
+  grid-column: 2;
+}
+.c-proto-menu__label {
+  grid-column: 2;
+  min-inline-size: 0;
+}
+/* A second line under the label; the icon and trailing text stay on the label's line. */
+.c-proto-menu__description {
+  grid-column: 2;
+  grid-row: 2;
+  min-inline-size: 0;
+  color: var(--proto-color-text-muted);
+  font-size: var(--proto-font-size-xs);
+  text-wrap-style: pretty;
+}
+.c-proto-menu__trailing {
+  grid-column: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--proto-spacing-3xs);
+  padding-inline-start: var(--proto-spacing-md);
+  color: var(--proto-color-text-muted);
+  font-size: var(--proto-font-size-xs);
+  font-variant-numeric: tabular-nums;
+}
+.c-proto-menu__radio-dot {
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.c-proto-menu__group-label {
+  padding: var(--proto-spacing-2xs) var(--proto-spacing-xs);
+  color: var(--proto-color-text-muted);
+  font-size: var(--proto-font-size-xs);
+  font-weight: var(--proto-font-weight-medium);
+  letter-spacing: var(--proto-font-tracking-wide);
+  text-transform: uppercase;
+}
+/* Menu.Header: who or what the menu is about. Not an item: no hover wash, no pointer, and its text selects. */
+.c-proto-menu__header {
+  display: grid;
+  gap: var(--proto-spacing-3xs);
+  padding: var(--proto-spacing-2xs) var(--proto-spacing-xs);
+}
+.c-proto-menu__header-caption,
+.c-proto-menu__header-detail {
+  color: var(--proto-color-text-muted);
+  font-size: var(--proto-font-size-xs);
+}
+.c-proto-menu__header-text {
+  min-inline-size: 0;
+  font-weight: var(--proto-font-weight-medium);
+  overflow-wrap: anywhere;
+}
+.c-proto-menu__separator {
+  block-size: var(--proto-border-width-hairline);
+  margin: var(--proto-spacing-2xs) calc(-1 * var(--proto-spacing-2xs));
+  background: var(--proto-color-border-default);
+}
+@media (prefers-reduced-motion: reduce) {
+  .c-proto-menu {
+    transition-duration: 0ms;
+  }
+  .c-proto-menu[data-starting-style],
+  .c-proto-menu[data-ending-style] {
+    scale: none;
+  }
+}

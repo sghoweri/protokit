@@ -1,0 +1,61 @@
+/* ---- FilePreviewDialog -------------------------------------------------------
+   A `lg` Dialog whose body holds the file: a PDF frame, a text block or an image, each held inside the
+   viewport so the popup itself rarely scrolls. */
+.c-proto-file-preview__frame,
+.c-proto-file-preview__text,
+.c-proto-file-preview__image {
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  border: var(--proto-border-width-hairline) solid var(--proto-color-border-default);
+  border-radius: var(--proto-radius-md);
+}
+.c-proto-file-preview__frame {
+  /* The popup's 85dvh cap, less its title, description, padding and the action row, so it never scrolls. */
+  block-size: clamp(16rem, 85dvh - 11rem, 60rem);
+  background: var(--proto-color-surface-sunken);
+}
+.c-proto-file-preview__text {
+  max-block-size: 60dvh;
+  margin: 0;
+  padding: var(--proto-spacing-sm) var(--proto-spacing-md);
+  overflow: auto;
+  background: var(--proto-color-surface-sunken);
+  color: var(--proto-color-text-default);
+  font-family: var(--proto-font-family-mono);
+  font-size: var(--proto-font-size-xs);
+  line-height: var(--proto-font-line-height-normal);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.c-proto-file-preview__text:focus-visible {
+  outline: var(--proto-border-width-focus) solid var(--proto-color-border-focus);
+  outline-offset: var(--proto-border-width-focus);
+}
+.c-proto-file-preview__image {
+  inline-size: auto;
+  max-inline-size: 100%;
+  max-block-size: 65dvh;
+  margin-inline: auto;
+  object-fit: contain;
+  background: var(--proto-color-surface-sunken);
+}
+.c-proto-file-preview__actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-block-start: var(--proto-spacing-md);
+}
+.c-proto-file-preview__tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--proto-spacing-sm);
+}
+.c-proto-file-preview__note {
+  margin: var(--proto-spacing-xs) 0 0;
+  color: var(--proto-color-text-muted);
+  text-wrap-style: pretty;
+}
+.c-proto-file-preview__tab > .c-proto-file-preview__note {
+  margin: 0;
+}

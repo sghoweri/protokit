@@ -1,0 +1,72 @@
+/* ---- SelectionBar ---------------------------------------------------------- */
+/* Floats centred at the bottom of the viewport, sized to its content. A raised surface like Menu and Popover, so
+   washes inside use the raised tokens (docs/adr/0003). Its sides keep the gutter or the larger side safe-area inset,
+   whichever is wider (a landscape phone's notch and rounded corners under `viewport-fit=cover`). */
+.c-proto-selection-bar {
+  --_gutter: var(--proto-spacing-md);
+  --_side: max(var(--_gutter), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  --proto-color-surface-hover: var(--proto-color-surface-raised-hover);
+  --proto-color-surface-active: var(--proto-color-surface-raised-active);
+  position: fixed;
+  inset-inline: var(--_side);
+  inset-block-end: calc(var(--_gutter) + env(safe-area-inset-bottom, 0px));
+  z-index: var(--proto-z-sticky);
+  box-sizing: border-box;
+  inline-size: fit-content;
+  max-inline-size: min(100vw - 2 * var(--_side), 48rem);
+  margin-inline: auto;
+  padding: var(--proto-spacing-2xs) var(--proto-spacing-xs) var(--proto-spacing-2xs) var(--proto-spacing-sm);
+  border: var(--proto-border-width-hairline) solid var(--proto-color-border-default);
+  border-radius: var(--proto-radius-lg);
+  background: var(--proto-color-surface-raised);
+  box-shadow: var(--proto-elevation-2);
+  color: var(--proto-color-text-default);
+  font-family: var(--proto-font-family-sans);
+  font-size: var(--proto-font-size-sm);
+  line-height: var(--proto-font-line-height-ui);
+  opacity: 0;
+  translate: 0 var(--proto-spacing-sm);
+  pointer-events: none;
+  transition:
+    opacity var(--proto-duration-base) var(--proto-ease-standard),
+    translate var(--proto-duration-base) var(--proto-ease-standard);
+}
+.c-proto-selection-bar[data-open] {
+  /* Toasts sit above it (toast.css). */
+  anchor-name: --proto-bottom-bar;
+  opacity: 1;
+  translate: none;
+  pointer-events: auto;
+}
+@starting-style {
+  .c-proto-selection-bar[data-open] {
+    opacity: 0;
+    translate: 0 var(--proto-spacing-sm);
+  }
+}
+/* Phones: stretch between the gutters. */
+@media (width < 640px) {
+  .c-proto-selection-bar {
+    inline-size: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .c-proto-selection-bar,
+  .c-proto-selection-bar[data-open] {
+    translate: none;
+    transition: none;
+  }
+}
+.c-proto-selection-bar__count {
+  flex: none;
+  font-weight: var(--proto-font-weight-medium);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* Left in the flow where the bar is mounted (the end of the scrolling content): the last rows scroll clear of it. */
+.c-proto-selection-bar__spacer {
+  flex: none;
+  block-size: calc(
+    var(--proto-selection-bar-height, 0px) + var(--proto-spacing-md) + env(safe-area-inset-bottom, 0px)
+  );
+}

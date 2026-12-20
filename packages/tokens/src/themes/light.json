@@ -31,8 +31,18 @@
         "$type": "color",
         "$description": "Pressed wash on rows and ghost controls."
       },
+      "raised-hover": {
+        "$value": "{color.neutral.100}",
+        "$type": "color",
+        "$description": "Hover wash inside raised surfaces (menus, select popups, dialogs, elevated cards). A step off surface.raised so the highlight shows."
+      },
+      "raised-active": {
+        "$value": "{color.neutral.200}",
+        "$type": "color",
+        "$description": "Pressed wash and neutral fills inside raised surfaces."
+      },
       "backdrop": {
-        "$value": "#0b0d1699",
+        "$value": "#0d0a1d99",
         "$type": "color",
         "$description": "Dialog scrim, 60% alpha."
       }
@@ -57,6 +67,16 @@
         "$value": "{color.white}",
         "$type": "color",
         "$description": "Text on accent.default and accent.hover."
+      },
+      "on-accent-strong": {
+        "$value": "{color.white}",
+        "$type": "color",
+        "$description": "Text on accent.strong in every state."
+      },
+      "on-inverse": {
+        "$value": "{color.neutral.1000}",
+        "$type": "color",
+        "$description": "Text on inverse.default, .hover and .active: the inverse Button."
       },
       "on-status": {
         "$value": "{color.white}",
@@ -107,10 +127,35 @@
         "$type": "color",
         "$description": "Soft accent Badge fill, selected row wash."
       },
+      "wash": {
+        "$value": "#f6f3ff",
+        "$type": "color",
+        "$description": "Faint selected-row wash, lighter than accent.subtle: brand.500 at 7% over surface.default, precomputed as an opaque swatch. Pair with accent.border."
+      },
       "text": {
         "$value": "{color.brand.700}",
         "$type": "color",
         "$description": "Text on accent.subtle and surface.default."
+      },
+      "border": {
+        "$value": "{color.brand.500}",
+        "$type": "color",
+        "$description": "Selection border on accent.wash (plain Card selected); 3:1 on accent.wash and every surface."
+      },
+      "strong": {
+        "$value": "{color.brand.500}",
+        "$type": "color",
+        "$description": "Filled notice (the .t-proto-on-accent scope: accent Toast). Darker than accent.default in dark, so text.on-accent-strong is white in both themes."
+      },
+      "strong-hover": {
+        "$value": "{color.brand.600}",
+        "$type": "color",
+        "$description": "Hover wash on accent.strong."
+      },
+      "strong-active": {
+        "$value": "{color.brand.800}",
+        "$type": "color",
+        "$description": "Pressed wash on accent.strong."
       }
     },
     "success": {
@@ -128,6 +173,16 @@
         "$value": "{color.green.700}",
         "$type": "color",
         "$description": "Solid success Badge fill."
+      },
+      "border": {
+        "$value": "{color.green.500}",
+        "$type": "color",
+        "$description": "Tone border and outline; 3:1 on success.subtle and every surface."
+      },
+      "hover": {
+        "$value": "{color.green.800}",
+        "$type": "color",
+        "$description": "Success Button hover and pressed."
       }
     },
     "warning": {
@@ -145,6 +200,11 @@
         "$value": "{color.amber.700}",
         "$type": "color",
         "$description": "Solid warning Badge fill."
+      },
+      "border": {
+        "$value": "{color.amber.500}",
+        "$type": "color",
+        "$description": "Tone border and outline; 3:1 on warning.subtle and every surface."
       }
     },
     "info": {
@@ -180,10 +240,71 @@
         "$type": "color",
         "$description": "Danger Button fill and solid danger Badge."
       },
+      "border": {
+        "$value": "{color.red.500}",
+        "$type": "color",
+        "$description": "Tone border and outline; 3:1 on danger.subtle and every surface."
+      },
       "hover": {
         "$value": "{color.red.800}",
         "$type": "color",
         "$description": "Danger Button hover."
+      }
+    },
+    "diff": {
+      "added-wash": {
+        "$value": "{color.green.50}",
+        "$type": "color",
+        "$description": "Tint behind added text in a word diff."
+      },
+      "added-stroke": {
+        "$value": "{color.green.600}",
+        "$type": "color",
+        "$description": "Underline under added text; 3:1 on diff.added-wash."
+      },
+      "removed-wash": {
+        "$value": "{color.red.50}",
+        "$type": "color",
+        "$description": "Tint behind removed text in a word diff. Removed text is text.muted."
+      },
+      "removed-stroke": {
+        "$value": "{color.red.600}",
+        "$type": "color",
+        "$description": "Strike-through on removed text; 3:1 on diff.removed-wash."
+      }
+    },
+    "avatar": {
+      "fill": {
+        "$value": "{color.brand.100}",
+        "$type": "color",
+        "$description": "Avatar disc behind initials: a brand tint a step stronger than accent.subtle. Not the boundary on its own (1.0-1.4:1 on the surfaces); avatar.ring is."
+      },
+      "text": {
+        "$value": "{color.brand.700}",
+        "$type": "color",
+        "$description": "Initials on avatar.fill; 4.5:1."
+      },
+      "ring": {
+        "$value": "{color.brand.500}",
+        "$type": "color",
+        "$description": "Avatar's 1px inset ring, the shape's boundary: 3:1 on avatar.fill and on canvas, default, raised and sunken."
+      }
+    },
+    "inverse": {
+      "default": {
+        "$value": "{color.white}",
+        "$type": "color",
+        "$description": "Inverse Button fill: a white button for dark or coloured fills (the accent Toast)."
+      },
+      "hover": {
+        "$value": "{color.neutral.100}",
+        "$type": "color",
+        "$description": "Inverse Button hover."
+      },
+      "active": {
+        "$value": "{color.neutral.200}",
+        "$type": "color",
+        "$description": "Inverse Button pressed."
       }
     }
   },
@@ -194,17 +315,17 @@
       "$description": "Flat. Card default, Badge, Button."
     },
     "1": {
-      "$value": "0 1px 2px rgba(14, 17, 22, 0.06), 0 1px 3px rgba(14, 17, 22, 0.1)",
+      "$value": "0 1px 2px rgba(16, 15, 26, 0.06), 0 1px 3px rgba(16, 15, 26, 0.1)",
       "$type": "shadow",
       "$description": "Elevated Card and interactive Card hover."
     },
     "2": {
-      "$value": "0 2px 4px rgba(14, 17, 22, 0.06), 0 6px 16px -4px rgba(14, 17, 22, 0.14)",
+      "$value": "0 2px 4px rgba(16, 15, 26, 0.06), 0 6px 16px -4px rgba(16, 15, 26, 0.14)",
       "$type": "shadow",
       "$description": "Menus, popovers, toasts."
     },
     "3": {
-      "$value": "0 4px 8px rgba(14, 17, 22, 0.08), 0 20px 48px -12px rgba(14, 17, 22, 0.28)",
+      "$value": "0 4px 8px rgba(16, 15, 26, 0.08), 0 20px 48px -12px rgba(16, 15, 26, 0.28)",
       "$type": "shadow",
       "$description": "Dialog."
     }

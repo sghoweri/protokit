@@ -1,0 +1,91 @@
+/* ---- Toolbar --------------------------------------------------------------- */
+.c-proto-toolbar {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--proto-spacing-xs);
+  min-inline-size: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.c-proto-toolbar[data-wrap] {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+.c-proto-toolbar__group {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--proto-spacing-2xs);
+}
+.c-proto-toolbar__separator {
+  flex: none;
+  inline-size: var(--proto-border-width-hairline);
+  block-size: var(--proto-size-icon-lg);
+  margin-inline: var(--proto-spacing-2xs);
+  background: var(--proto-color-border-default);
+}
+.c-proto-toolbar[data-orientation='vertical'] {
+  flex-direction: column;
+  align-items: stretch;
+}
+.c-proto-toolbar[data-orientation='vertical'] > .c-proto-toolbar__separator {
+  inline-size: auto;
+  block-size: var(--proto-border-width-hairline);
+  margin-inline: 0;
+  margin-block: var(--proto-spacing-2xs);
+}
+.c-proto-toolbar__spacer {
+  flex: 1 1 0;
+  min-inline-size: var(--proto-spacing-xs);
+}
+.c-proto-toolbar[data-gap='none'],
+.c-proto-toolbar__group[data-gap='none'] {
+  gap: var(--proto-spacing-none);
+}
+.c-proto-toolbar[data-gap='3xs'],
+.c-proto-toolbar__group[data-gap='3xs'] {
+  gap: var(--proto-spacing-3xs);
+}
+.c-proto-toolbar[data-gap='2xs'],
+.c-proto-toolbar__group[data-gap='2xs'] {
+  gap: var(--proto-spacing-2xs);
+}
+.c-proto-toolbar[data-gap='xs'],
+.c-proto-toolbar__group[data-gap='xs'] {
+  gap: var(--proto-spacing-xs);
+}
+.c-proto-toolbar[data-gap='sm'],
+.c-proto-toolbar__group[data-gap='sm'] {
+  gap: var(--proto-spacing-sm);
+}
+.c-proto-toolbar[data-gap='md'],
+.c-proto-toolbar__group[data-gap='md'] {
+  gap: var(--proto-spacing-md);
+}
+.c-proto-toolbar[data-gap='lg'],
+.c-proto-toolbar__group[data-gap='lg'] {
+  gap: var(--proto-spacing-lg);
+}
+.c-proto-toolbar[data-gap='xl'],
+.c-proto-toolbar__group[data-gap='xl'] {
+  gap: var(--proto-spacing-xl);
+}
+.c-proto-toolbar[data-gap='2xl'],
+.c-proto-toolbar__group[data-gap='2xl'] {
+  gap: var(--proto-spacing-2xl);
+}
+.c-proto-toolbar[data-gap='3xl'],
+.c-proto-toolbar__group[data-gap='3xl'] {
+  gap: var(--proto-spacing-3xl);
+}
+.c-proto-toolbar[data-gap='4xl'],
+.c-proto-toolbar__group[data-gap='4xl'] {
+  gap: var(--proto-spacing-4xl);
+}
+/* Toolbar.Button stays focusable when disabled (aria-disabled + data-disabled, no `disabled` attribute), so the
+   Button's :disabled look is repeated for it here. */
+.c-proto-toolbar .c-proto-button[data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

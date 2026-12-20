@@ -1,0 +1,57 @@
+/* ---- Callout --------------------------------------------------------------- */
+/* A block to look at and decide on: a tinted wash, a border in the tone, an optional title and actions. No role. */
+.c-proto-callout {
+  --_bg: var(--proto-color-accent-wash);
+  --_bd: var(--proto-color-accent-border);
+  display: grid;
+  gap: var(--proto-spacing-xs);
+  box-sizing: border-box;
+  padding: var(--proto-spacing-sm) var(--proto-spacing-md);
+  border: var(--proto-border-width-hairline) solid var(--_bd);
+  border-radius: var(--proto-radius-lg);
+  background: var(--_bg);
+  color: var(--proto-color-text-default);
+  font-family: var(--proto-font-family-sans);
+  font-size: var(--proto-font-size-sm);
+  line-height: var(--proto-font-line-height-ui);
+}
+.c-proto-callout[data-variant='dashed'] {
+  border-style: dashed;
+}
+.c-proto-callout[data-tone='neutral'] {
+  --_bg: var(--proto-color-surface-sunken);
+  --_bd: var(--proto-color-border-default);
+}
+.c-proto-callout[data-tone='info'] {
+  --_bg: var(--proto-color-info-subtle);
+  --_bd: rgb(from var(--proto-color-info-text) r g b / 0.45);
+}
+.c-proto-callout[data-tone='success'] {
+  --_bg: var(--proto-color-success-subtle);
+  --_bd: var(--proto-color-success-border);
+}
+.c-proto-callout[data-tone='warning'] {
+  --_bg: var(--proto-color-warning-subtle);
+  --_bd: var(--proto-color-warning-border);
+}
+.c-proto-callout[data-tone='danger'] {
+  --_bg: var(--proto-color-danger-subtle);
+  --_bd: var(--proto-color-danger-border);
+}
+.c-proto-callout__title {
+  margin: 0;
+  font-size: inherit;
+  font-weight: var(--proto-font-weight-semibold);
+  line-height: inherit;
+  text-wrap-style: balance;
+}
+.c-proto-callout__body {
+  min-inline-size: 0;
+  text-wrap-style: pretty;
+}
+.c-proto-callout__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--proto-spacing-xs);
+}

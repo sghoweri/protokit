@@ -1,0 +1,201 @@
+/* ---- Table ----------------------------------------------------------------- */
+.c-proto-table-wrap {
+  position: relative;
+  inline-size: 100%;
+  min-inline-size: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+.c-proto-table-wrap[data-sticky-header]:not([data-scroll]) {
+  overflow: visible;
+}
+.c-proto-table-wrap[data-scroll] {
+  overflow: auto;
+}
+.c-proto-table {
+  --_py: var(--proto-spacing-xs);
+  --_px: var(--proto-spacing-sm);
+  --_h: var(--proto-size-control-md);
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-family: var(--proto-font-family-sans);
+  font-size: var(--proto-font-size-sm);
+  line-height: var(--proto-font-line-height-ui);
+  color: var(--proto-color-text-default);
+  text-align: start;
+}
+.c-proto-table[data-layout='fixed'] {
+  table-layout: fixed;
+}
+.c-proto-table[data-density='compact'],
+[data-density='compact'] .c-proto-table:not([data-density='comfortable']) {
+  --_py: var(--proto-spacing-2xs);
+  --_px: var(--proto-spacing-xs);
+  --_h: var(--proto-size-control-sm);
+}
+.c-proto-table__caption {
+  padding-block-end: var(--proto-spacing-xs);
+  color: var(--proto-color-text-muted);
+  font-size: var(--proto-font-size-xs);
+  text-align: start;
+  caption-side: top;
+  text-wrap-style: pretty;
+}
+.c-proto-table__header,
+.c-proto-table__cell {
+  box-sizing: border-box;
+  block-size: var(--_h);
+  padding: var(--_py) var(--_px);
+  vertical-align: middle;
+  text-align: start;
+}
+.c-proto-table__header {
+  color: var(--proto-color-text-muted);
+  font-size: var(--proto-font-size-xs);
+  font-weight: var(--proto-font-weight-medium);
+  letter-spacing: var(--proto-font-tracking-wide);
+  text-transform: uppercase;
+  white-space: nowrap;
+  background: var(--proto-color-surface-canvas);
+  border-block-end: var(--proto-border-width-hairline) solid var(--proto-color-border-default);
+}
+/* Sortable column headers: the whole label is the button. */
+.c-proto-table__header[data-sortable] {
+  padding: 0;
+}
+.c-proto-table__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--proto-spacing-2xs);
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: var(--_h);
+  margin: 0;
+  padding: var(--_py) var(--_px);
+  border: 0;
+  border-radius: var(--proto-radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-align: inherit;
+  white-space: inherit;
+  cursor: pointer;
+  user-select: none;
+}
+.c-proto-table__header[data-align='end'] > .c-proto-table__sort {
+  justify-content: flex-end;
+}
+.c-proto-table__header[data-align='center'] > .c-proto-table__sort {
+  justify-content: center;
+}
+.c-proto-table__sort:hover {
+  background: var(--proto-color-surface-hover);
+  color: var(--proto-color-text-default);
+}
+.c-proto-table__sort:focus-visible {
+  outline: var(--proto-border-width-focus) solid var(--proto-color-border-focus);
+  outline-offset: calc(-1 * var(--proto-border-width-focus));
+}
+.c-proto-table__sort-icon {
+  display: inline-flex;
+  flex: none;
+  opacity: 0;
+  transition: opacity var(--proto-duration-fast) var(--proto-ease-standard);
+}
+.c-proto-table__sort:hover > .c-proto-table__sort-icon,
+.c-proto-table__sort:focus-visible > .c-proto-table__sort-icon {
+  opacity: 0.6;
+}
+.c-proto-table__header[data-sorted] {
+  color: var(--proto-color-text-default);
+}
+.c-proto-table__header[data-sorted] .c-proto-table__sort-icon {
+  opacity: 1;
+  color: var(--proto-color-accent-text);
+}
+.c-proto-table__body .c-proto-table__header {
+  color: var(--proto-color-text-default);
+  font-size: inherit;
+  font-weight: var(--proto-font-weight-medium);
+  letter-spacing: 0;
+  text-transform: none;
+  background: transparent;
+  border-block-end: 0;
+}
+.c-proto-table-wrap[data-sticky-header] .c-proto-table__head .c-proto-table__header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--proto-z-sticky);
+}
+.c-proto-table[data-divided] .c-proto-table__body .c-proto-table__row:not(:last-child) > .c-proto-table__cell,
+.c-proto-table[data-divided]
+  .c-proto-table__body
+  .c-proto-table__row:not(:last-child)
+  > .c-proto-table__header {
+  border-block-end: var(--proto-border-width-hairline) solid var(--proto-color-border-default);
+}
+.c-proto-table__foot .c-proto-table__cell,
+.c-proto-table__foot .c-proto-table__header {
+  border-block-start: var(--proto-border-width-hairline) solid var(--proto-color-border-default);
+  font-weight: var(--proto-font-weight-medium);
+}
+.c-proto-table__row[data-interactive] {
+  cursor: pointer;
+}
+.c-proto-table__row[data-interactive]:hover > .c-proto-table__cell,
+.c-proto-table__row[data-interactive]:hover > .c-proto-table__header {
+  background: var(--proto-color-surface-hover);
+}
+.c-proto-table__row[data-selected] > .c-proto-table__cell,
+.c-proto-table__row[data-selected] > .c-proto-table__header {
+  background: var(--proto-color-accent-subtle);
+}
+/* A selected row still shows its hover (docs/adr/0003): the selected wash, a step towards the accent. */
+.c-proto-table__row[data-selected][data-interactive]:hover > .c-proto-table__cell,
+.c-proto-table__row[data-selected][data-interactive]:hover > .c-proto-table__header {
+  background: color-mix(in oklab, var(--proto-color-accent-subtle), var(--proto-color-accent-default) 10%);
+}
+/* Selection column: the cell is the hit area, the checkbox the control (the checkbox inherits the cursor). */
+.c-proto-table__select {
+  inline-size: 1px;
+  padding-inline-end: var(--proto-spacing-2xs);
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+}
+.c-proto-table__select > .c-proto-checkbox {
+  vertical-align: middle;
+}
+.c-proto-table__select[data-disabled] {
+  cursor: not-allowed;
+}
+.c-proto-table__header[data-align='center'],
+.c-proto-table__cell[data-align='center'] {
+  text-align: center;
+}
+.c-proto-table__header[data-align='end'],
+.c-proto-table__cell[data-align='end'] {
+  text-align: end;
+}
+.c-proto-table__header[data-numeric],
+.c-proto-table__cell[data-numeric] {
+  font-variant-numeric: tabular-nums;
+}
+.c-proto-table__header[data-nowrap],
+.c-proto-table__cell[data-nowrap] {
+  white-space: nowrap;
+}
+.c-proto-table__header[data-truncate],
+.c-proto-table__cell[data-truncate] {
+  max-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.c-proto-table__cell > .c-proto-badge,
+.c-proto-table__cell > .c-proto-button {
+  vertical-align: middle;
+}

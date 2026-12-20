@@ -1,0 +1,178 @@
+/* ---- Stepper --------------------------------------------------------------- */
+/* Steps done, current, upcoming or ended. Markers differ by shape as well as colour: done is a filled disc with a
+   check, current a ring with a halo (pulsing), upcoming a hollow ring, ended a filled disc with a cross in its tone. A 2px connector runs from each marker to the next,
+   in the accent once the step before it is done. */
+.c-proto-stepper {
+  --_m: 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  font-family: var(--proto-font-family-sans);
+  font-size: var(--proto-font-size-sm);
+  line-height: var(--proto-font-line-height-ui);
+  color: var(--proto-color-text-default);
+}
+.c-proto-stepper__step {
+  position: relative;
+  min-inline-size: 0;
+}
+.c-proto-stepper__step::before {
+  content: '';
+  position: absolute;
+  background: var(--proto-color-border-default);
+  border-radius: var(--proto-radius-full);
+}
+.c-proto-stepper__step:last-child::before {
+  display: none;
+}
+.c-proto-stepper__step[data-state='done']::before {
+  background: var(--proto-color-accent-default);
+}
+.c-proto-stepper__marker {
+  position: relative;
+  z-index: 1;
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: var(--_m);
+  block-size: var(--_m);
+  border-radius: 50%;
+  border: 2px solid var(--proto-color-border-strong);
+  background: var(--proto-color-surface-default);
+  color: var(--proto-color-text-on-accent);
+}
+.c-proto-stepper__marker .c-proto-icon {
+  inline-size: 10px;
+  block-size: 10px;
+}
+.c-proto-stepper__step[data-state='done'] .c-proto-stepper__marker {
+  border-color: var(--proto-color-accent-default);
+  background: var(--proto-color-accent-default);
+}
+.c-proto-stepper__step[data-state='current'] .c-proto-stepper__marker {
+  border-color: var(--proto-color-accent-default);
+  box-shadow: 0 0 0 var(--proto-border-width-halo) var(--proto-color-accent-subtle);
+  animation: proto-stepper-pulse 2.4s ease-in-out infinite;
+}
+/* ended: where the path stopped short. A cross on the tone's solid fill, still; neutral is an ending in the past. */
+.c-proto-stepper__step[data-state='ended'] .c-proto-stepper__marker {
+  --_end: var(--proto-color-danger-solid);
+  border-color: var(--_end);
+  background: var(--_end);
+  color: var(--proto-color-text-on-status);
+}
+.c-proto-stepper__step[data-state='ended'][data-tone='warning'] .c-proto-stepper__marker {
+  --_end: var(--proto-color-warning-solid);
+}
+.c-proto-stepper__step[data-state='ended'][data-tone='neutral'] .c-proto-stepper__marker {
+  --_end: var(--proto-color-text-muted);
+  color: var(--proto-color-surface-default);
+}
+.c-proto-stepper__step[data-state='ended'][data-tone='neutral'] .c-proto-stepper__label {
+  color: var(--proto-color-text-muted);
+  font-weight: var(--proto-font-weight-regular);
+}
+.c-proto-stepper__step[data-state='ended']:not([data-tone='neutral']) .c-proto-stepper__label {
+  font-weight: var(--proto-font-weight-semibold);
+}
+@keyframes proto-stepper-pulse {
+  50% {
+    box-shadow: 0 0 0 calc(var(--proto-border-width-halo) + 4px) var(--proto-color-accent-wash);
+  }
+}
+.c-proto-stepper__label {
+  min-inline-size: 0;
+  font-weight: var(--proto-font-weight-medium);
+}
+.c-proto-stepper__step[data-state='upcoming'] .c-proto-stepper__label {
+  color: var(--proto-color-text-muted);
+  font-weight: var(--proto-font-weight-regular);
+}
+.c-proto-stepper__step[data-state='current'] .c-proto-stepper__label {
+  font-weight: var(--proto-font-weight-semibold);
+}
+.c-proto-stepper__meta {
+  /* As tall as Stepper.Date's 24px button, centred: a plain date ("Oct 28") lines up with a date in a button, and a
+     step with a control is no taller than one without. */
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 24px;
+  font-family: var(--proto-font-family-mono);
+  font-size: var(--proto-font-size-xs);
+  color: var(--proto-color-text-muted);
+}
+.c-proto-stepper__meta[data-proposed] {
+  color: var(--proto-color-accent-text);
+}
+/* horizontal: equal columns, the marker on top, label and meta under it; the connector runs from the marker to the
+   next column's marker. A column never shrinks below its longest word, so a label can't run into the next step's gap. */
+.c-proto-stepper[data-orientation='horizontal'] {
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(min-content, 1fr);
+}
+.c-proto-stepper[data-orientation='horizontal'] > .c-proto-stepper__step {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  row-gap: var(--proto-spacing-3xs);
+  padding-inline-end: var(--proto-spacing-sm);
+}
+.c-proto-stepper[data-orientation='horizontal'] > .c-proto-stepper__step::before {
+  inset-block-start: calc(var(--_m) / 2 - 1px);
+  inset-inline: calc(var(--_m) + var(--proto-spacing-3xs)) var(--proto-spacing-3xs);
+  block-size: 2px;
+}
+.c-proto-stepper[data-orientation='horizontal'] .c-proto-stepper__label {
+  min-inline-size: min-content;
+  margin-block-start: var(--proto-spacing-3xs);
+}
+/* vertical: one row per step, marker | label | meta at the end; the connector runs down to the next marker. */
+.c-proto-stepper[data-orientation='vertical'] > .c-proto-stepper__step {
+  display: grid;
+  grid-template-columns: var(--_m) minmax(0, 1fr) auto;
+  /* Every row as tall as one holding a 24px date button, so the column's rhythm is even with or without a meta. */
+  grid-auto-rows: minmax(24px, auto);
+  align-items: center;
+  column-gap: var(--proto-spacing-sm);
+  padding-block: var(--proto-spacing-xs);
+}
+.c-proto-stepper[data-orientation='vertical'] > .c-proto-stepper__step::before {
+  inset-inline-start: calc(var(--_m) / 2 - 1px);
+  inset-block: calc(50% + var(--_m) / 2 + var(--proto-spacing-3xs))
+    calc(-50% + var(--_m) / 2 + var(--proto-spacing-3xs));
+  inline-size: 2px;
+}
+.c-proto-stepper[data-orientation='vertical'] .c-proto-stepper__meta {
+  justify-content: flex-end;
+  text-align: end;
+}
+/* Stepper.Date: the word and a 24px calendar button on one line. The button keeps the meta's colour (accent on a
+   proposed step) and meets the 24px target size without making the row taller than the label. */
+.c-proto-stepper__date {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--proto-spacing-3xs);
+}
+.c-proto-stepper__date .c-proto-stepper__date-button {
+  inline-size: 24px;
+  block-size: 24px;
+  min-inline-size: 24px;
+  min-block-size: 24px;
+  padding: 0;
+  color: inherit;
+}
+.c-proto-stepper__date .c-proto-stepper__date-button .c-proto-icon {
+  inline-size: 14px;
+  block-size: 14px;
+}
+.c-proto-stepper__date-full {
+  margin: 0;
+  font-family: var(--proto-font-family-mono);
+  font-size: var(--proto-font-size-sm);
+}
+@media (prefers-reduced-motion: reduce) {
+  .c-proto-stepper__step[data-state='current'] .c-proto-stepper__marker {
+    animation: none;
+  }
+}

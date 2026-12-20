@@ -3,3 +3,6 @@ storybook-static
 pnpm-lock.yaml
 CHANGELOG.md
 DESIGN_SYSTEM_BRIEF.md
+.astro
+scripts/namespace-map.json
+packages/ui/custom-elements.json

@@ -1,0 +1,26 @@
+/* ---- Icon ------------------------------------------------------------------ */
+.c-proto-icon {
+  --_s: var(--proto-size-icon-md);
+  display: inline-block;
+  inline-size: var(--_s);
+  block-size: var(--_s);
+  flex: none;
+  vertical-align: -0.125em;
+  color: inherit;
+  overflow: visible;
+}
+.c-proto-icon[data-size='xs'] {
+  --_s: var(--proto-size-icon-xs);
+}
+.c-proto-icon[data-size='sm'] {
+  --_s: var(--proto-size-icon-sm);
+}
+.c-proto-icon[data-size='lg'] {
+  --_s: var(--proto-size-icon-lg);
+}
+.c-proto-icon[data-size='xl'] {
+  --_s: var(--proto-size-icon-xl);
+}
+.c-proto-icon[data-size='em'] {
+  --_s: 1em;
+}

@@ -1,0 +1,119 @@
+/* ---- Banner ---------------------------------------------------------------- */
+.c-proto-banner {
+  --_bg: var(--proto-color-info-subtle);
+  --_fg: var(--proto-color-info-text);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--proto-spacing-xs);
+  box-sizing: border-box;
+  min-block-size: var(--proto-size-control-md);
+  /* The action wraps when the banner itself is narrow (below), whatever the viewport. Inline-size containment means
+     the banner takes its width from its parent (block flow, a stretched flex column, a grid track), never from its
+     text: don't put it in a shrink-to-fit box. */
+  container: c-proto-banner / inline-size;
+  padding-block: var(--proto-spacing-2xs);
+  padding-inline: var(--proto-spacing-sm) var(--proto-spacing-2xs);
+  border-radius: var(--proto-radius-md);
+  background: var(--_bg);
+  color: var(--_fg);
+  font-family: var(--proto-font-family-sans);
+  font-size: var(--proto-font-size-sm);
+  line-height: var(--proto-font-line-height-ui);
+}
+/* A full-bleed notice across the top of the page (the Bolt docs' top bar, shorter): square, compact, a hairline under it. */
+.c-proto-banner[data-placement='page'] {
+  min-block-size: var(--proto-size-control-sm);
+  padding-block: var(--proto-spacing-3xs);
+  padding-inline: var(--proto-spacing-sm) var(--proto-spacing-2xs);
+  border-radius: 0;
+  border-block-end: 1px solid rgb(from var(--_fg) r g b / 0.2);
+}
+.c-proto-banner[data-tone='success'] {
+  --_bg: var(--proto-color-success-subtle);
+  --_fg: var(--proto-color-success-text);
+}
+.c-proto-banner[data-tone='warning'] {
+  --_bg: var(--proto-color-warning-subtle);
+  --_fg: var(--proto-color-warning-text);
+}
+.c-proto-banner[data-tone='danger'] {
+  --_bg: var(--proto-color-danger-subtle);
+  --_fg: var(--proto-color-danger-text);
+}
+.c-proto-banner[data-tone='neutral'] {
+  --_bg: var(--proto-color-surface-sunken);
+  --_fg: var(--proto-color-text-default);
+}
+.c-proto-banner__icon {
+  display: inline-flex;
+  flex: none;
+}
+.c-proto-banner__body {
+  /* A zero basis: however long the message, it never pushes the action onto a second row; only the query below does. */
+  flex: 1 1 0%;
+  min-inline-size: 0;
+  text-wrap: pretty;
+}
+.c-proto-banner__action {
+  flex: none;
+}
+.c-proto-banner__dismiss {
+  flex: none;
+}
+/* Inline: a raised round close button on the top-right corner, its centre near the corner. Half of it hangs over the
+   page, so its fill is opaque: surface.raised (white in light), with the raised washes for hover and pressed, which
+   stay visible in dark (surface.hover equals surface.raised there). Focus is the system ring. The message keeps
+   clear of it with the end padding. */
+.c-proto-banner:not([data-placement='page']) {
+  position: relative;
+}
+.c-proto-banner[data-dismissible]:not([data-placement='page']) {
+  padding-inline-end: var(--proto-spacing-md);
+}
+.c-proto-banner:not([data-placement='page']) > .c-proto-banner__dismiss {
+  --_h: var(--proto-size-badge-md);
+  --_icon: var(--proto-size-icon-xs);
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  translate: 40% -40%;
+  box-shadow: var(--proto-elevation-2);
+  background: var(--proto-color-surface-raised);
+  color: var(--proto-color-text-default);
+  border-color: var(--proto-color-border-strong);
+}
+.c-proto-banner:not([data-placement='page']) > .c-proto-banner__dismiss:hover:where(:not(:disabled)) {
+  background: var(--proto-color-surface-raised-hover);
+}
+.c-proto-banner:not([data-placement='page'])
+  > .c-proto-banner__dismiss:active:where(:not(:disabled):not([data-loading])) {
+  background: var(--proto-color-surface-raised-active);
+}
+.c-proto-banner:not([data-placement='page']) > .c-proto-banner__dismiss:dir(rtl) {
+  translate: -40% -40%;
+}
+/* Page: the close button is part of the bar, in its colour. */
+.c-proto-banner[data-placement='page'] > .c-proto-banner__dismiss {
+  color: inherit;
+}
+/* Narrower than 560px (--proto-size-dialog-md; a custom property can't sit in a query): the text takes the full row and
+   the action drops under it, at the inline end. The DOM stays message, action, dismiss, so reading and focus order
+   are unchanged; the action is only ordered last visually, so a page banner's dismiss keeps the end of the first row
+   (an inline banner's sits on the corner, out of the flow). */
+@container c-proto-banner (inline-size < 560px) {
+  .c-proto-banner__action {
+    order: 1;
+    flex-basis: 100%;
+    display: flex;
+    justify-content: flex-end;
+  }
+}
+.c-proto-banner > .c-proto-button[data-variant='ghost'] {
+  color: inherit;
+}
+.c-proto-banner > .c-proto-button[data-variant='ghost']:hover:where(:not(:disabled)),
+.c-proto-banner > .c-proto-button[data-variant='ghost']:active:where(:not(:disabled):not([data-loading])) {
+  background: rgb(from var(--_fg) r g b / 0.1);
+}

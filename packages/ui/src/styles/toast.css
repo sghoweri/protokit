@@ -1,0 +1,105 @@
+/* ---- Toast ----------------------------------------------------------------- */
+/* Bottom-end, clear of a bar fixed along the bottom: an open SelectionBar, or any `position: fixed` bar of the app's
+   that sets `anchor-name: --proto-bottom-bar`. Without one, the gutter. Phones use the md gutter on both sides.
+   A sticky bar can't be an anchor (anchor() reads where it would be unstuck); while one shows, the app raises the
+   toasts by setting `--proto-toast-offset-block-end` (on :root, for example) to the room it needs.
+   Under `viewport-fit=cover` the side keeps clear of a landscape phone's notch or Dynamic Island and rounded corners:
+   the gutter or the larger side inset, whichever is wider (the larger of the two, so inline-end is right either way). */
+.c-proto-toast-viewport {
+  --_gutter: var(--proto-spacing-lg);
+  --_side: max(var(--_gutter), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  --_bottom: calc(
+    var(--_gutter) + var(--proto-toast-offset-block-end, 0px) + env(safe-area-inset-bottom, 0px)
+  );
+  position: fixed;
+  inset-block-end: var(--_bottom);
+  inset-inline-end: var(--_side);
+  z-index: var(--proto-z-toast);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--proto-spacing-xs);
+  inline-size: min(360px, 100vw - 2 * var(--_side));
+  outline: none;
+}
+@supports (anchor-name: --a) {
+  .c-proto-toast-viewport {
+    inset-block-end: max(var(--_bottom), calc(anchor(--proto-bottom-bar top, 0px) + var(--proto-spacing-xs)));
+  }
+}
+@media (width < 640px) {
+  .c-proto-toast-viewport {
+    --_gutter: var(--proto-spacing-md);
+  }
+}
+/* A raised surface, so washes inside use the raised tokens (docs/adr/0003). */
+.c-proto-toast {
+  --proto-color-surface-hover: var(--proto-color-surface-raised-hover);
+  --proto-color-surface-active: var(--proto-color-surface-raised-active);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--proto-spacing-xs);
+  inline-size: 100%;
+  padding: var(--proto-spacing-xs) var(--proto-spacing-xs) var(--proto-spacing-xs) var(--proto-spacing-sm);
+  border: var(--proto-border-width-hairline) solid var(--proto-color-border-default);
+  border-inline-start: var(--proto-border-width-focus) solid var(--proto-color-border-strong);
+  border-radius: var(--proto-radius-lg);
+  background: var(--proto-color-surface-raised);
+  box-shadow: var(--proto-elevation-2);
+  color: var(--proto-color-text-default);
+  font-family: var(--proto-font-family-sans);
+  font-size: var(--proto-font-size-sm);
+  line-height: var(--proto-font-line-height-ui);
+  transition:
+    opacity var(--proto-duration-fast) var(--proto-ease-standard),
+    translate var(--proto-duration-fast) var(--proto-ease-standard);
+}
+.c-proto-toast:focus-visible {
+  outline: var(--proto-border-width-focus) solid var(--proto-color-border-focus);
+  outline-offset: var(--proto-border-width-focus);
+}
+.c-proto-toast[data-tone='success'] {
+  border-inline-start-color: var(--proto-color-success-solid);
+}
+.c-proto-toast[data-tone='danger'] {
+  border-inline-start-color: var(--proto-color-danger-solid);
+}
+/* Filled; the fill, text and button states come from the .t-proto-on-accent scope (base.css). */
+.c-proto-toast[data-tone='accent'] {
+  border-color: var(--proto-color-accent-strong);
+}
+.c-proto-toast[data-starting-style],
+.c-proto-toast[data-ending-style] {
+  opacity: 0;
+  translate: 0 var(--proto-spacing-xs);
+}
+.c-proto-toast__content {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+.c-proto-toast__title {
+  margin: 0;
+  font-size: inherit;
+  font-weight: var(--proto-font-weight-medium);
+  text-wrap-style: balance;
+}
+.c-proto-toast__description {
+  margin: 0;
+  color: var(--proto-color-text-muted);
+  font-size: var(--proto-font-size-xs);
+  text-wrap-style: pretty;
+}
+.c-proto-toast__action,
+.c-proto-toast__close {
+  flex: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .c-proto-toast {
+    transition: none;
+  }
+  .c-proto-toast[data-starting-style],
+  .c-proto-toast[data-ending-style] {
+    translate: none;
+  }
+}

@@ -1,0 +1,220 @@
+/* ---- Spinner --------------------------------------------------------------- */
+.c-proto-spinner {
+  --_s: var(--proto-size-icon-md);
+  display: inline-block;
+  inline-size: var(--_s);
+  block-size: var(--_s);
+  flex: none;
+  vertical-align: -0.125em;
+  color: inherit;
+}
+.c-proto-spinner[data-size='xs'] {
+  --_s: var(--proto-size-icon-xs);
+}
+.c-proto-spinner[data-size='sm'] {
+  --_s: var(--proto-size-icon-sm);
+}
+.c-proto-spinner[data-size='lg'] {
+  --_s: var(--proto-size-icon-lg);
+}
+.c-proto-spinner[data-size='xl'] {
+  --_s: var(--proto-size-icon-xl);
+}
+.c-proto-spinner[data-size='em'] {
+  --_s: 1em;
+}
+.c-proto-spinner > svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  animation: proto-spin 0.8s linear infinite;
+}
+.c-proto-spinner__track {
+  opacity: 0.25;
+}
+.c-proto-spinner__arc {
+  stroke-dasharray: 28 12;
+}
+/* ---- Progress -------------------------------------------------------------- */
+.c-proto-progress {
+  --_fill: var(--proto-color-accent-default);
+  --_h: 8px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: var(--proto-spacing-sm);
+  row-gap: var(--proto-spacing-2xs);
+  align-items: baseline;
+  min-inline-size: 0;
+  font-family: var(--proto-font-family-sans);
+  font-size: var(--proto-font-size-sm);
+  line-height: var(--proto-font-line-height-ui);
+  color: var(--proto-color-text-default);
+}
+.c-proto-progress[data-size='sm'] {
+  --_h: 4px;
+}
+.c-proto-progress[data-tone='success'] {
+  --_fill: var(--proto-color-success-solid);
+}
+.c-proto-progress[data-tone='warning'] {
+  --_fill: var(--proto-color-warning-solid);
+}
+.c-proto-progress[data-tone='danger'] {
+  --_fill: var(--proto-color-danger-solid);
+}
+.c-proto-progress[data-tone='neutral'] {
+  --_fill: var(--proto-color-text-muted);
+}
+.c-proto-progress__label {
+  grid-column: 1;
+  font-weight: var(--proto-font-weight-medium);
+}
+.c-proto-progress__value {
+  grid-column: 2;
+  color: var(--proto-color-text-muted);
+  font-size: var(--proto-font-size-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  white-space: nowrap;
+}
+.c-proto-progress__track {
+  grid-column: 1 / -1;
+  position: relative;
+  block-size: var(--_h);
+  overflow: hidden;
+  border-radius: var(--proto-radius-full);
+  background: var(--proto-color-surface-active);
+}
+.c-proto-progress__indicator {
+  block-size: 100%;
+  border-radius: inherit;
+  background: var(--_fill);
+  transition: width var(--proto-duration-slow) var(--proto-ease-standard);
+}
+.c-proto-progress__indicator[data-indeterminate] {
+  position: absolute;
+  inset-block: 0;
+  inline-size: 40%;
+  animation: proto-progress-slide 1.4s var(--proto-ease-standard) infinite;
+}
+@keyframes proto-progress-slide {
+  from {
+    translate: -100% 0;
+  }
+  to {
+    translate: 250% 0;
+  }
+}
+/* Marks: a 2px tick per threshold, reaching past the track so it reads on any fill (and over the fill's own tone).
+   The track stops clipping while marked; a determinate fill never overflows it. */
+.c-proto-progress[data-marked] > .c-proto-progress__track {
+  overflow: visible;
+}
+.c-proto-progress__mark {
+  position: absolute;
+  inset-block: calc(-1 * var(--proto-size-progress-mark-overhang));
+  inset-inline-start: var(--_at);
+  inline-size: 2px;
+  translate: -1px 0;
+  border-radius: 1px;
+  background: var(--proto-color-warning-solid);
+}
+.c-proto-progress[data-marked] {
+  padding-block: var(--proto-size-progress-mark-overhang);
+}
+/* ring: a gauge, the arc in the tone's fill, an optional centre (a count). The SVG's viewBox is the diameter and r
+   leaves the stroke inside it (Progress.tsx); the arc length comes from --_pct (0–100, set inline). */
+.c-proto-progress[data-variant='ring'] {
+  --_d: var(--proto-size-progress-ring-md);
+  position: relative;
+  display: inline-grid;
+  /* one cell the size of the ring: the bar's `1fr auto` columns and gap would put the centre left of middle */
+  grid-template-columns: 1fr;
+  place-items: center;
+  flex: none;
+  inline-size: var(--_d);
+  block-size: var(--_d);
+  font-size: var(--proto-font-size-sm);
+  font-weight: var(--proto-font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+.c-proto-progress[data-variant='ring'][data-size='sm'] {
+  --_d: var(--proto-size-progress-ring-sm);
+  font-size: var(--proto-font-size-xs);
+}
+.c-proto-progress__ring {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  rotate: -90deg;
+  overflow: visible;
+}
+.c-proto-progress__ring-track,
+.c-proto-progress__ring-arc {
+  fill: none;
+  stroke-width: var(--proto-size-progress-ring-stroke);
+}
+.c-proto-progress__ring-track {
+  stroke: var(--proto-color-surface-active);
+}
+.c-proto-progress__ring-arc {
+  stroke: var(--_fill);
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: calc(100 - var(--_pct, 0));
+  transition: stroke-dashoffset var(--proto-duration-data) var(--proto-ease-data);
+}
+.c-proto-progress__ring-arc[data-indeterminate] {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: proto-spin 1.4s linear infinite;
+}
+.c-proto-progress__centre {
+  position: relative;
+  line-height: 1;
+}
+/* inline: spinner + text on one line, no track */
+.c-proto-progress[data-variant='inline'] {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--proto-spacing-2xs);
+}
+.c-proto-progress[data-variant='inline'] > .c-proto-progress__spinner {
+  color: var(--_fill);
+}
+.c-proto-progress[data-variant='inline'] > .c-proto-progress__value {
+  font-size: inherit;
+  text-align: start;
+}
+.c-proto-progress[data-variant='inline'] > .c-proto-progress__value::before {
+  content: '·';
+  margin-inline-end: var(--proto-spacing-2xs);
+}
+.c-proto-progress[data-variant='inline'] > .c-proto-progress__label + .c-proto-progress__value {
+  margin-inline-start: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .c-proto-spinner > svg {
+    animation-duration: 1.6s;
+  }
+  .c-proto-progress__indicator,
+  .c-proto-progress__ring-arc {
+    transition: none;
+  }
+  .c-proto-progress__ring-arc[data-indeterminate] {
+    animation: proto-progress-pulse 2s ease-in-out infinite alternate;
+  }
+  .c-proto-progress__indicator[data-indeterminate] {
+    inline-size: 100%;
+    animation: proto-progress-pulse 2s ease-in-out infinite alternate;
+  }
+  @keyframes proto-progress-pulse {
+    from {
+      opacity: 0.35;
+    }
+    to {
+      opacity: 0.8;
+    }
+  }
+}
