@@ -8,7 +8,7 @@ This plan carries out ADR 0008 (decisions 1 and 6) and ADR 0009 (decisions
 1–9; the prefix is `proto`, decision 9). It keeps the GitHub repository and the site's domain (Salem, 2026-11-15: "Keep for now, we'll
 figure out the repo and domain name later").
 
-The rename and the class migration land before any portfolio or resume link to the site goes out, and before ADR
+The rename and the class migration land before the site is linked publicly, and before ADR
 0008's docs-site work. The plan is four pull requests and one release merge, plus steps only Salem can take on npm,
 listed separately at the end and referenced in the sequence as **S1–S4**. A repo or domain rename is left for later.
 
@@ -214,7 +214,7 @@ A `main` → `release` PR, merged with a merge commit (docs/releasing.md). Salem
 ### S3–S4 (Salem): deprecate the old names, then link the site
 
 Once `@protokit/*` 0.2.0 is on `latest`: deprecate both `@salemcobalt` packages (S3), then check the live site under
-its new name before the first portfolio or resume link goes out (S4).
+its new name before the first public link goes out (S4).
 
 ### Then: ADR 0008's site work
 
@@ -279,7 +279,7 @@ This deprecates every version, including the 0.2.0 rcs on `next`. The website do
 **Settings → Deprecate package**. The old packages' Trusted Publisher entries can be revoked afterwards
 (`npm trust revoke`, or the package settings page), because nothing publishes to them again.
 
-**S4. Check the live site before the first portfolio or resume link goes out**: the name at
+**S4. Check the live site before the first public link goes out**: the name at
 `designsystem.salemcobalt.com`, the npm badge pointing at `@protokit/ui`, and the workshop at `/workshop/`.
 
 ## Later (Salem)

@@ -1,5 +1,5 @@
 /**
- * The word-diff engine (job-radar docs/design/word-diff-editor.md, "Engine"): lines first (Myers, `diffLines`),
+ * The word-diff engine (Job Sweep docs/design/word-diff-editor.md, "Engine"): lines first (Myers, `diffLines`),
  * then each run of changed lines paired line by line, with `diffWordsWithSpace` on each pair. A pair that changed
  * mostly, or is large, shows as the whole line removed and added; lines left over on either side are whole lines.
  * Pairing per line keeps every word-level change inside one line, so a removed run never spans a line break.

@@ -1,5 +1,5 @@
 /**
- * Inline word diffs inside CodeMirror 6 (job-radar docs/design/word-diff-editor.md, option (b), phase 2).
+ * Inline word diffs inside CodeMirror 6 (Job Sweep docs/design/word-diff-editor.md, option (b), phase 2).
  *
  * The current document is diffed against a `base` string (`diffParts`), and the parts become decorations:
  * - added text is a mark (`<ins class="c-proto-word-diff__added">`) over the document range, between visually hidden
