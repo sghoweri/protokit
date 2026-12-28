@@ -10,8 +10,8 @@ Salem answered the calls at the end of this ADR. Where an answer differs from th
 
 1. **Name: rename to Protokit.** Scope `@protokit` (`@protokit/ui`, `@protokit/tokens`), prefix `proto`
    (first decided as `pk`; ADR 0009, decision 9). This goes
-   against the recommendation in section 5 (keep `@salemcobalt`). The rename lands before any portfolio or resume
-   link to the site goes out, and before the docs-site work in section 3 (ADR 0009, decision 6).
+   against the recommendation in section 5 (keep `@salemcobalt`). The rename lands before the site is linked
+   publicly, and before the docs-site work in section 3 (ADR 0009, decision 6).
 2. **Homepage copy: C, name-led.** "Protokit. Production parts for side projects." followed by copy A's subcopy.
    The recommendation was A; C keeps A's subcopy, so the proof and the voice are unchanged.
 3. **Display type: A.** IBM Plex Sans, tuned, with Unbounded for the wordmark and the proof strip's numerals.
@@ -36,8 +36,8 @@ Consequences for the rest of this ADR:
 
 <https://designsystem.salemcobalt.com> has two halves since ADR 0007: the Astro + Starlight storefront at `/` and
 the Storybook workshop at `/workshop/`. The workshop is nearly complete. The storefront is a stock Starlight splash
-page, one component page and one foundations page. The site's job now is portfolio and resume value: a hiring
-manager should leave it knowing what Salem builds, how Salem decides, and that the system ships in a real product.
+page, one component page and one foundations page. The site's job now is to show the work: a visitor
+should leave it knowing what Salem builds, how Salem decides, and that the system ships in a real product.
 
 This proposal measures the gap, compares the site with two reference systems and current docs thinking, proposes a
 voice and type treatment for the homepage, and weighs renaming the system. ADR 0009 (CSS namespace) depends on the
@@ -282,8 +282,8 @@ a 1200×630 Open Graph card built from the same tokens, because links to the sit
 
 | Option                                                 | For                                                                                                                       | Against                                                                                                                                                                                                                                                                   | Migration                                                                         |
 | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| **Keep `@salemcobalt`** ("Salem Cobalt design system") | Searching Salem's name finds it; the resume line and the site share a name; npm history, domain and repo stay; zero churn | Eponymous, so it reads like a personal theme more than a product; the `sc-` prefix overlaps styled-components' generated class names (`sc-<hash>`) and Stencil's scoped-CSS classes, which is harmless to the cascade but noisy in devtools                               | None                                                                              |
-| **`@bitdesignsystem`** ("Bit")                         | Short, friendly; `bds` mirrors Bolt's own initials (Bolt Design System)                                                   | **Collides with Bit (bit.dev)**, a component platform marketed to design-system teams: "Bit design system" searches land there, and an interviewer may assume Bit is the tool used; the scope is long (`@bitdesignsystem/ui`); `bds` is generic and taken unscoped on npm | New packages, repo, docs domain or path, both prefixes (ADR 0009), Job Sweep deps |
+| **Keep `@salemcobalt`** ("Salem Cobalt design system") | Searching Salem's name finds it; the author line and the site share a name; npm history, domain and repo stay; zero churn | Eponymous, so it reads like a personal theme more than a product; the `sc-` prefix overlaps styled-components' generated class names (`sc-<hash>`) and Stencil's scoped-CSS classes, which is harmless to the cascade but noisy in devtools                               | None                                                                              |
+| **`@bitdesignsystem`** ("Bit")                         | Short, friendly; `bds` mirrors Bolt's own initials (Bolt Design System)                                                   | **Collides with Bit (bit.dev)**, a component platform marketed to design-system teams: "Bit design system" searches land there, and a quick reader may assume Bit is the tool used; the scope is long (`@bitdesignsystem/ui`); `bds` is generic and taken unscoped on npm | New packages, repo, docs domain or path, both prefixes (ADR 0009), Job Sweep deps |
 | **`@protokit`** ("Protokit")                           | Short scope (`@protokit/ui`), `pk-` prefix, memorable as a product name                                                   | "Proto" connotes prototypes, which undersells a system that runs a product; namespace neighbours: unscoped `protokit` (a 2017 placeholder), `@proto-kit/*` (a zk app-chain SDK), and `@websideproject/nuxt-protokit` (schema-driven prototyping, Oct 2026)                | Same as Bit                                                                       |
 
 Salem owns both orgs. No packages exist under them yet: `@protokit/ui`, `@protokit/tokens`, `@bitdesignsystem/ui` and
@@ -292,9 +292,9 @@ code: ADR 0009 counts about 4,000 occurrences in this repo and 2,300 in Job Swee
 codemod. The rest is the release plumbing: a Trusted Publisher per new package, the repo name, a domain decision,
 READMEs and badges, and an `npm deprecate` on the old packages.
 
-**Recommendation: keep `@salemcobalt` through the job search.** A resume or portfolio
-reader searches Salem's name, and the system wins that search today. Both alternatives carry naming collisions that
-an interviewer could raise. The personality gap is in the copy and type, not the name, and section 4 closes it in
+**Recommendation: keep `@salemcobalt` for now.** A reader who comes from Salem's own site
+searches Salem's name, and the system wins that search today. Both alternatives carry naming collisions that
+a careful reader could raise. The personality gap is in the copy and type, not the name, and section 4 closes it in
 half a day. A rename spends two to three days that would otherwise build 47 component pages. If Salem wants a product
 name anyway, Protokit is the less bad of the two, and ADR 0009's codemod makes it a mechanical change later.
 
@@ -321,7 +321,7 @@ The disagreements it raised that this ADR took up:
 
 These disagreements are left for Salem:
 
-> **Fable, on order:** for a hiring manager, the Job Sweep case study (step 8) and Decisions (step 4) beat 47
+> **Fable, on order:** for a first-time visitor, the Job Sweep case study (step 8) and Decisions (step 4) beat 47
 > generated pages. Run 1, 2, 8, 4, then 3 with a handful of hand-finished flagship pages.
 >
 > _Response:_ fair. Generated pages are what make the site read as a complete system rather than a demo, and they

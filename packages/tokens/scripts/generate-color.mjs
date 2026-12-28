@@ -115,7 +115,7 @@ const neutralLadder = {
   950: 0.225,
   1000: 0.175,
 };
-// The neutrals lean toward the brand violet (2026-11-12, job-radar homepage audit D1): hue 289 is brand's, at a low
+// The neutrals lean toward the brand violet (2026-11-12, Job Sweep homepage audit D1): hue 289 is brand's, at a low
 // chroma, so surfaces read as the homepage's tinted greys. Was hue 263 (cool blue-grey) at about half the chroma.
 const NEUTRAL_HUE = 289;
 

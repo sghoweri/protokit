@@ -27,8 +27,8 @@ Where an answer differs from the recommendation, it says so.
    decision 6).
 5. **Stylelint in both repos: accepted.** That means the class pattern, the custom-property pattern (`^proto-`, private
    `--_*` allowed) and the `var()` usage check.
-6. **When: soon, before portfolio links.** The rename and the class migration land before any portfolio or resume
-   link to the site goes out, ahead of ADR 0008's docs-site work. This goes against the recommendation (after the
+6. **When: soon, before public links.** The rename and the class migration land before the site is linked
+   publicly, ahead of ADR 0008's docs-site work. This goes against the recommendation (after the
    site work, likely after 2026-12-31).
 
 7. **Job Sweep's design mockups are migrated** (call 6; Salem, 2026-11-15: "Yes they should get migrated"). This
